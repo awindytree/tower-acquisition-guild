@@ -374,7 +374,8 @@ def walk_home(e, p, rec) -> str:
 def run_hunt(e, contract, rec) -> str:
     p = e.player
     from game import rest                    # (v0.88.0) rest off what's owed first, or set out weary
-    rest.rest_here(e)
+    rest.stable_sleep(e)                     # (v0.104.0) the straw, as a player would (down to a Cycle owed)
+    clear_screens(e)
     if e.passing:                            # their years ran out while resting
         clear_screens(e)
         return "died"

@@ -319,7 +319,13 @@ supplies used, artifacts, injuries. Run them again after changing numbers:
     python tools/balance/sim.py --hunters 14 --hunts 25 --seed 33 --out sim.json
     python tools/balance/report.py sim.json > report.md
 
-About a minute per Hunter. No window opens.
+About a minute per Hunter. No window opens. The bot sleeps in the boga stables
+before each hunt, as a player would (v0.104.0).
+
+For fishing (v0.104.0), `tools/balance/fishing_sim.py` puts a plain angler at
+each kind of water with three rigs and prints shards per turn and per Pulse;
+`tools/balance/fishing_econ.py` prints what every water holds and how fast it
+comes back. Each fits on one screen.
 
 ## Injuries and the healer
 
@@ -1112,7 +1118,8 @@ data/
 tools/
   make_tileset.py     rebuilds the font images (CP437 + extra letters like þ) from a font file
   city_plan/          the city plan, and build_city.py, which lays out city.txt from it
-  balance/            sim.py (a bot plays hunts with the real rules) and report.py (sums it up)
+  balance/            sim.py (a bot plays hunts with the real rules) and report.py (sums it up);
+                      fishing_sim.py and fishing_econ.py (fishing's earnings, v0.104.0)
   sound/              make_sounds.py: builds the sound effects and ambience from code (numpy)
 ```
 

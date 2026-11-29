@@ -1708,7 +1708,8 @@
       "note": "Small for its kind."
     }
   },
-  "quirk_chance": 0.08,
+  "price_by_tier": {"_comment": "v0.104.0 (the fishing balance pass): a fish's worth is per_kg x weight x this. Requests still pay by per_kg alone.", "1": 1.5, "2": 2, "3": 2.5, "4": 3, "5": 3},
+ "quirk_chance": 0.08,
   "lake_names": [
     "Lake {n}",
     "{n} Mere",

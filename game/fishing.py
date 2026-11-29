@@ -37,7 +37,8 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 BANDS = ("shore", "shallow", "deep")
 
 # ---- Numbers (placeholders) --------------------------------------------------------------------
-TIER_BITE = {1: 0.06, 2: 0.042, 3: 0.028, 4: 0.016, 5: 0.009}   # chance a turn per fish that could bite
+TIER_BITE = {1: 0.078, 2: 0.055, 3: 0.036, 4: 0.021, 5: 0.012}  # chance a turn per fish that could bite
+# (v0.104.0, the fishing balance pass: 30% more often than before, less dead waiting; stock still caps a water)
 TIER_STRENGTH = {1: 24, 2: 38, 3: 56, 4: 74, 5: 100}             # its pull
 TIER_STAMINA = {1: 6, 2: 10, 3: 16, 4: 22, 5: 32}
 FALSE_TELL = 0.06        # a turn's chance of a false tell
@@ -107,9 +108,12 @@ def label(item) -> str:
 
 
 def value(item) -> int:
+    """What a fish is worth: by weight, times its tier's price (data/fish.json "price_by_tier", v0.104.0:
+    fishing paid a tenth of hunting a turn, and better tackle earned nothing more)."""
     f = species().get(item.type.properties.get("fish", ""), {})
     named = 3 if item.catch.get("named") else 1
-    return max(1, round(f.get("per_kg", 1) * item.catch.get("kg", 0) * named))
+    price = data().get("price_by_tier", {}).get(str(f.get("tier", 1)), 1)
+    return max(1, round(f.get("per_kg", 1) * item.catch.get("kg", 0) * named * price))
 
 
 def slots(kg: float) -> int:

@@ -5,6 +5,16 @@ lives in `game/version.py` and shows in the corner of the side panel.
 
 Versions 0.1 to 0.9 were numbered after the fact, one per milestone.
 
+## 0.104.0: Fishing stage 7, the balance pass (2026-11-28)
+The last stage of the fishing plan, kept small (user: the balance runs had been large). Two short tools, one round of tuning, and the bot uses the stables.
+- **What was found.** Time doesn't pass while you fish in the city, and on the Brisering every turn counts toward its Pulse clock (50 a Pulse). A plain angler earned about **0.03 to 0.05 shards a turn** over a session and **2 to 3 a Pulse** on the Brisering. A danger 1 hunt pays about 119 over 1,382 turns (**0.09 a turn**, around 10 a Pulse). Tier 1 fish, most of any catch, sold for about 2.6 shards, and better tackle earned nothing more.
+- **Fish are worth more, by tier** (`data/fish.json` "price_by_tier": ×1.5, ×2, ×2.5, ×3, ×3 for tiers 1 to 5). A fish's worth is per_kg × weight × this. Fish requests still pay by per_kg alone, so their pay is unchanged.
+- **Bites come 30% more often** (`TIER_BITE`): less dead waiting. Each water's stock still caps what it gives.
+- **Now:** a fresh water pays about **0.11 to 0.48 shards a turn** (the city river 0.11; the Brisering's river 0.12 to 0.18; ponds 0.21 to 0.26; lakes 0.27 with a cane rod, 0.38 with middle tackle, 0.48 with the best). An angler fishes a water out in a few hundred turns (16 to 54 fish) and moves on. Moving between waters, that's roughly **5 to 20 shards a Pulse** on the Brisering: about a danger 1 hunt's pay and below danger 2 or 3, with no XP or artifacts. Good tackle now pays at the lakes.
+- **`tools/balance/fishing_sim.py`** (a plain angler at each kind of water with three rigs; shards a turn while fresh and over a session, a Pulse on the Brisering) and **`tools/balance/fishing_econ.py`** (what every water holds, and how fast it comes back). One screen each.
+- **The balance bot sleeps in the boga stables** before a hunt (down to a Cycle owed), as a player would, instead of resting it all off where it stood.
+- `test_fishing` follows the new worth.
+
 ## 0.103.2: The Brisering's music plays; softer stingers (2026-11-28)
 The user: the Brisering played no music, and the stingers ended suddenly and played louder than the other music: jarring and out of place.
 - **The Brisering's piece plays.** The user's `saves/sound.log` showed SDL refusing to convert it ("Can't add partial sample frames"): it came out 2,540,159 frames long, one short of 115.2 seconds through a rounding slip, and an odd count. Pieces are now an exact, even length, and the loader evens any file's frame count (one frame off the end is never heard), so the user's own music can't trip on it.
