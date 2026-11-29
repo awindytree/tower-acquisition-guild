@@ -42,6 +42,7 @@ class Region:
     styles: tuple = ()            # ((style, weight), ...): a terrain rolled for each area (Tiresome, Cardinal...)
     rarity_chance: float = 0.0    # chance the prize is one rarity higher (Artificer)
     items: tuple = ()             # ((item id, least, most), ...) extra things lying in each area (Gift Basket)
+    plants: tuple = ()            # ((map symbol, share), ...) plants grown all through each area (Clover, v0.112.0)
     time: int = 1                 # turns that pass for each step (Gravity: 2)
     alert: bool = False           # creatures start awake and always notice you (Combative)
     only: str = ""                # the only creature here, wherever it lives (Ashfall: ashmantles)
@@ -213,6 +214,8 @@ class Hunt:
         procgen.scatter_loot(plan, rng, c.danger)
         if region.items:                            # extra things lying about (Gift Basket, v0.70.0)
             procgen.scatter_extra(plan, random.Random(seed + 11), region.items)
+        for symbol, share in region.plants:         # plants all through it (Clover, v0.112.0): fixed by the words
+            procgen.sow(plan, random.Random(layout + 13), symbol, share)
 
         last = index == c.depth - 1
         rows = [list(r) for r in plan.rows]

@@ -3423,9 +3423,13 @@ class ReadingScreen(ScrollScreen):
         return None
 
     def lines(self, engine, width: int):
+        """A blank line between paragraphs (a blank line in the text); a single line break keeps lines
+        apart without one (a ledger's rows, a letter's sign-off; v0.112.0)."""
         out = []
-        for para in self.text.split("\n"):
-            out += wrapped(para, width, TEXT) + [("", TEXT)]
+        for para in self.text.split("\n\n"):
+            for line in para.split("\n"):
+                out += wrapped(line, width, TEXT) or [("", TEXT)]
+            out.append(("", TEXT))
         return out[:-1]
 
 

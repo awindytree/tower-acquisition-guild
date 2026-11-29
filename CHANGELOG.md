@@ -5,6 +5,15 @@ lives in `game/version.py` and shows in the corner of the side panel.
 
 Versions 0.1 to 0.9 were numbered after the fact, one per milestone.
 
+## 0.112.0: Writings, written together, and Clover (2026-11-29)
+Part of stage 5 of the livings framework (`claude/design-livings.md`: more writings for the Scholar). The user and the assistant traded writings (`claude/writings-drafts.md`), then the assistant drafted a batch (`claude/writings-batch1.md`); the user: "These are great. Run 'em."
+- **37 new writings**, 49 in all: the user's own (a scrawled note to Koryn, a workshop ledger, a mysterious reminder, a scholar's findings), and the assistant's, among them a sister's letter about practising artifice unregistered, a Judge's love letter from the Weir and the clothier's daughter's reply, a memorandum to the bench about the road, an old broadsheet on the Wayfinder's arrival, an artificer's musings on Myligast, the Guild's dues and ranks, a verdict, lecture notes on the Chorus, a Bermann's farewell and a letter from Igerste.
+- **Some teach a Wayfinder word**, hinted in the text: **Clover**, Old Hunter's, Lurker, Endless, Silence, Tusks and Historical. (The batch had Murmuring and Specter's, Selda's words, which only Chapter 1 teaches; those two writings teach Endless and Historical instead.)
+- **Clover** (the user's word): a new feature word. Its places grow **glowing clover** all through every area (`♣`, green; the same each trip). In the dark it lights its own patch and the cells around it, and you can see it from as far as your line of sight goes, past your torch. A feature word can grow plants now (`plants`, `plant_share`), and any tile can glow (`glow`, `game/glow.py`).
+- **Reading:** a single line break in a writing keeps lines apart (a ledger's rows, a sign-off); a blank line starts a new paragraph.
+- **Still to do for the Scholar** (stage 5): the library's reduced pay for copies and the Academy's copying work. All 49 writings together still pay at most 588 shards, read first, so the Scholar is still out of reach without them.
+- Test `tests/test_writings.py`: the writings load and read, no writing gives away a story word, and Clover grows, glows and is seen in the dark.
+
 ## 0.111.0: Prices that move, and goods from afar (2026-11-29)
 Stage 4 of the livings framework (`claude/design-livings.md`). The user: shop prices fluctuate Pulse to Pulse, a little at a time, but over a Cycle or a Reckon an item's value can swing wildly, so patient traders can turn impressive profits; plus goods from afar. Settings (user): **half to double**; **everything shops trade**; **far in about half a Judgment**; **each shop on its own**.
 - **Prices move** (`game/prices.py`). Every shop's price for every item (what it charges and what it pays) drifts: about a third of a percent a Pulse, a quarter either way over a Reckon, and from low to high over half a Judgment. Each shop and each caravan moves on its own.

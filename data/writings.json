@@ -1,5 +1,5 @@
 {
-  "_comment": "Writings found on hunts (game/library.py). ALL TITLES AND TEXTS ARE PLACEHOLDERS that only restate lore the user has already given; replace them with the real lore. look: what it is before it's read (see looks). difficulty 1-6: the Scholarship rank needed to read it (one rank short: you can't read it, but learn from trying). teaches (optional; user, 2026-11-19): keyword ids for the Wayfinder that reading it teaches, if the Hunter's Scholarship is up to its difficulty (most writings teach none: they're lore). PLACEHOLDERS: three writings teach a word. regions: optional, where it can turn up: a land style (caves, ruins, forest), a keyword id, or a place id (danger/land/feature); empty = anywhere. find_chance: the chance each area of a hunt holds a writing. pay_per_difficulty: what the Academy librarian pays for one (x difficulty), doubled if you've read it yourself. A writing that's shelved in the library, or that someone has (bag, stash, the city), doesn't turn up again.",
+  "_comment": "Writings found on hunts (game/library.py). Titles and texts: the first twelve are the assistant's placeholders that only restate lore; the rest (v0.112.0) were written with the user, theirs and the assistant's (claude/writings-drafts.md, claude/writings-batch1.md). A single line break keeps lines apart (a ledger's rows); a blank line starts a new paragraph. look: what it is before it's read (see looks). difficulty 1-6: the Scholarship rank needed to read it (one rank short: you can't read it, but learn from trying). teaches (optional; user, 2026-11-19): keyword ids for the Wayfinder that reading it teaches, if the Hunter's Scholarship is up to its difficulty (most writings teach none: they're lore). PLACEHOLDERS: three writings teach a word. regions: optional, where it can turn up: a land style (caves, ruins, forest), a keyword id, or a place id (danger/land/feature); empty = anywhere. find_chance: the chance each area of a hunt holds a writing. pay_per_difficulty: what the Academy librarian pays for one (x difficulty), doubled if you've read it yourself. A writing that's shelved in the library, or that someone has (bag, stash, the city), doesn't turn up again.",
   "find_chance": 0.2,
   "pay_per_difficulty": 3,
   "read_bonus": 2,
@@ -157,6 +157,249 @@
       "teaches": [
         "gift_basket"
       ]
+    },
+    "sisters_letter": {
+      "look": "letter",
+      "difficulty": 2,
+      "title": "A letter from a younger sister",
+      "text": "Dear Oskel,\n\nYou'll have your Journeyman exam before I have mine, so I suppose I should stop calling you the slow one. Mother says you've been out past the Crumbling Gate twice this Reckon. Please don't.\n\nI'm writing because of what you said at the holiday, about the lamp you took apart. You can fix your own torch out in the field. Nobody minds that, and the Judges least of all. But what you described isn't fixing. You were opening it to see how it was made, and that's practice, and you aren't registered. I know you think a lamp is harmless. Old Master Rufi says they all seem harmless until one isn't, and precedent counts the people a thing might hurt, not just the ones it has. I've read the verdicts. They're very dull, and every one of them ends badly for somebody.\n\nBring it to Tinkerforge. Pay the fee. Let someone who sat the board open it.\n\nYour sister, who is going to be a Master first,\nYlse\n\nP.S. You still owe me four shards."
+    },
+    "hunters_daybook": {
+      "look": "journal",
+      "difficulty": 1,
+      "title": "A page from a Hunter's daybook",
+      "text": "Lagau, C4, R2\nOn the road home, two of them came out of the rocks with knives and wanted my pack. I said no. One of them didn't get up again.\n\nA caravan was a little way behind, and an Enforcement Judge was riding with it. She had the whole thing tried before the dust had settled. She sat the drivers down by the road as the jury and asked each of them what they'd seen. They'd all seen the same thing: he came at me, I didn't go looking for him, I didn't strike him once he was down. No victim, she said, not the way the law means it. He had chosen the fight. Then she asked about the other one, the one who ran, and I said I'd let him go. She nodded as if that mattered a great deal. I think it did.\n\nThe drivers bought me a drink in Bytorsskug. I couldn't finish it."
+    },
+    "scrawled_note": {
+      "look": "letter",
+      "difficulty": 1,
+      "title": "A quickly scrawled note",
+      "text": "I found it, Koryn! You have to meet me at our special place soon. I'm thinking the first Emu of next Judgment. I'm so excited, I needed to write this down before I even left this godsforsa--"
+    },
+    "workshop_ledger": {
+      "look": "journal",
+      "difficulty": 3,
+      "title": "Someone's old workshop ledger",
+      "text": "R, mapping, consigned\nC, light, purchased\nU, light, purchased\nC, armor, consigned\nVR, windcatcher, couldn't afford to buy\n\nEntries continue through nearly every page in this ledger. The information feels incomplete without prices, as though the owner only cared about the history of his work and not the value of it."
+    },
+    "dues_notice": {
+      "look": "torn_page",
+      "difficulty": 1,
+      "title": "A Guild notice, written on",
+      "text": "DUES. To the guild clerk, on the first Pulse of the Judgment: one share in five of all you've earned since the last. No contracts until paid.\n\nScrawled underneath, in another hand: Worked mine off scrubbing the hall floors. Twice. Never again."
+    },
+    "dark_glass": {
+      "look": "torn_page",
+      "difficulty": 2,
+      "title": "A page torn from a field journal",
+      "text": "...the glass is nearly dark. Thirty steps back to the Winds, maybe forty. The lantern went first, and then the\n\nThe rest of the page is blank, except for a smudge where a hand once pressed it flat."
+    },
+    "clover_reminder": {
+      "look": "torn_page",
+      "difficulty": 1,
+      "title": "A mysterious reminder",
+      "teaches": [
+        "clover"
+      ],
+      "text": "Matla, you know the one. Next Maforu, we'll see some Clover."
+    },
+    "scholars_findings_1": {
+      "look": "journal",
+      "difficulty": 3,
+      "title": "A scholar's findings, Part 1",
+      "text": "Riu, C4, R2\nI confess, becoming a huntress, while terrifying at first, has been a great boon for my studies. On my first hunt, the guild clerk pointed me to a contract that was appropriate for someone like me. That is, a fledgling huntress still fresh from the Academy, trembling in my boots. His advice proved well his handling of new TAG members.\n\nThe area was lit, gentle forest, the soft sound of insects carrying through the miasma. My vision played tricks, another consequence of being beyond the Brisering without a windcatcher. I cannot yet afford one. I hope to find one in the field.\n\nJust the same, I was able to study the area and the creatures within it. I inevitably was forced to defend myself on a handful of occasions, and I learned from that experience as well. My reward was deep within the hunt area: a broken artifact which I suspect will turn out to be a simple light source. When I return to Bytorsskug, the artificer can tell me more."
+    },
+    "scholars_findings_2": {
+      "look": "journal",
+      "difficulty": 3,
+      "title": "A scholar's findings, Part 2",
+      "text": "Dymiu, C5, R2\nThe artificer was kind, if brisk. He would not tell me what the artifact was. He said that isn't how it works: I would know it once it was mended, and not before. I paid the whole fee, which left me very little, and he was right. It is a light, and a plain one. I had hoped for more, and I am ashamed of hoping.\n\nI have begun to see why the Academy's texts say so little about the field. A text cannot tell you how the miasma presses on you, or what a creature sounds like before you see it. Then again, the field cannot teach you to read. I have handed in a page I found to the library, and the librarian paid me for it, a little. I could read it myself, which pleased her.\n\nDues fall on the first Pulse of the Judgment. One share in five. I will have to hunt again before then, and I find I want to."
+    },
+    "anglers_book": {
+      "look": "torn_page",
+      "difficulty": 1,
+      "title": "Out of the Anglers' book",
+      "text": "Senu. Fished the bank by the tackle shop from first light. Four bites, two landed, one worth keeping. The tackleman weighed it for the record book. It came in a good way short of the record, and the name above mine has been there three Reckons.\n\nNext time I'll bring the glowing lure."
+    },
+    "artificers_musings": {
+      "look": "journal",
+      "difficulty": 4,
+      "title": "An artificer's musings on Myligast",
+      "text": "I have mended artifacts for nearly two Turns, and in all that time I have never once been asked where they come from. People ask what a thing does, and what it costs to mend, and whether it will last. They never ask where it came from. I think it frightens them a little, and I understand why.\n\nHere is what we know. Myligast stands nine kilometres across at its foot, and it does not end. No one has been inside it, and no door has ever been found. The Chorus Winds blow around it and hold the miasma back for ninety-nine kilometres, and every artifact I have ever held runs on those Winds. The nearer a Hunter goes to Myligast, the more artifacts they find, though, strangely, very few turn up in the Brisering itself. And they come to us broken. Nearly all of them, nearly always.\n\nThat last fact is the one I can't stop thinking about.\n\nThe apprentices have a theory for every Reckon. Some say the artifacts fall from it, that the Tower sheds them the way a tree sheds leaves, and the Winds carry them out into the miasma to lie where they land. If so, why are they broken? A leaf does not break when it falls. Others say there were makers once, before the Starsong, before Bytorsskug, and the artifacts are what's left of their workshops. If so, where are the workshops? Hunters have walked a great deal of the miasma, and none has ever brought me a forge.\n\nI'll set down my own guess, for whatever a guess is worth. When I open a broken artifact, the break is rarely where you'd expect one. It isn't worn, or cracked from a fall. It looks to me as if something was taken out of it on purpose, the way you'd take the key out of a lock. I have no proof of this. I've never said it to the board, and I won't.\n\nEvery master in the Guild has a best guess about the Wayfinder, too: that it sends a traveller out along the Winds, and the Winds can only carry them back as far as they blow. That's a guess as well, and we all agree to call it knowledge, because we have nothing better. I'm content to call mine a guess.\n\nOne more thing, and then I'll put this away. I've heard that the Winds, to the few who can hear them, sound like singing. If that's true, then everything I've mended all my life has been running on a song. I find I don't mind that at all.\n\nThe rest of the journal is repair notes, in the same hand, with no dates."
+    },
+    "judges_letter": {
+      "look": "letter",
+      "difficulty": 1,
+      "title": "A letter, much folded",
+      "text": "My dearest Sorna,\n\nYou will remember me. I am the Judge who tried the matter of the torn bolt at your father's shop in the Weir, the second Pulse of the fourth Reckon. You sat among the witnesses. When I asked the jury whether the apprentice had cut the cloth on purpose, every one of them spoke, but only you looked at me as you said it. Then you nodded. I have tried a great many cases, Sorna, and I know what a witness's eyes can say.\n\nI have since walked past your father's shop eleven times. I have not gone in, out of respect for the law, since a Judge must not be seen to favour a house he has tried. But the case is closed now, and I find the precedent is on my side.\n\nI am told the Enforcement Council will take me off the streets of the Weir after this Judgment. Before then, I would like you to say yes. You need not say it aloud. A nod will do. I already have the first one.\n\nYours, under the law and beyond it,\nTlemi, Judge of the Enforcement Council"
+    },
+    "sornas_reply": {
+      "look": "letter",
+      "difficulty": 1,
+      "title": "The reply, folded once and sharply",
+      "text": "Judge Tlemi,\n\nI looked at you because you were asking the questions. I nodded because the apprentice was guilty. That's the whole of it.\n\nYou have walked past my father's shop eleven times. We have counted too. My father thought you were watching for thieves, and he was grateful, until my sister told him otherwise. He is not grateful now.\n\nYou are, and I say this with all the respect owed to the bench, delusional. I have never spoken a word to you outside a jury. I don't know your favourite anything, and I would rather not. Here is a precedent you'll understand: nothing is agreed to unless it is agreed to. I do not agree. There is no nod coming. There never was one.\n\nIf you walk past a twelfth time, I'll take it to the clerk of the court myself, and the Weir will be your jury.\n\nSorna"
+    },
+    "memorandum_road": {
+      "look": "scroll",
+      "difficulty": 3,
+      "title": "A memorandum to the bench",
+      "text": "From the Prime Enforcement Councilor, to the twelve Judges of the Council for Higher Litigation and Precedent.\n\nOn the question of the road.\n\nThe Enforcement Council asks the bench for a precedent, and asks it soon.\n\nOur Judges try what happens on the roads of the Brisering where it happens, with whatever witnesses are near. Most cases are plain. A Hunter is set upon, defends themselves, and the one who attacked is killed in the fight. He chose the fight, and his death is no crime. On that much our Judges agree.\n\nThey do not agree on what follows when the attacker yields, or runs. In this Judgment alone, three Hunters have killed a highwayman who had already turned away. In one case the witnesses called it a crime. In another, a jury of caravan drivers called it justice, since the same man had robbed two of them. In the third case there were no witnesses at all, and so no trial. Three roads and three answers. The People will not abide that for long, and neither should we.\n\nWe ask the bench to settle it: does a man who yields still count as the one who chose the fight? And if a Hunter kills him anyway, who is the victim, and what is owed?\n\nThe Council would prefer a full bench. This touches every Hunter who walks out of the Guild.\n\nIdra, Prime Enforcement Councilor"
+    },
+    "wayfinder_broadsheet": {
+      "look": "scroll",
+      "difficulty": 2,
+      "title": "From an old broadsheet",
+      "text": "A WAY OUT FOR EVERY HUNTER\nThe Wayfinder stands in the plaza\n\nAfter three Reckons of work, the great artifact recovered from the miasma last Judgment was set in its place in the Academy plaza yesterday, before a crowd that filled the plaza to the Guild's front steps.\n\nThe thing is broad enough for a person to walk into, and those who have seen it working say it hums. It was brought home broken, like nearly everything Hunters find, and it took a team of four from the Artificers' Guild to mend it: Master Kelda, who led the work, Master Brami, and the Journeymen Tlufo and Ytra. Master Kelda would say little about how it works. \"A Hunter speaks three words,\" she told us, \"and it sends them where the words lead. The same words always lead to the same place.\" Asked how, she said only that the masters have a best guess, and that a guess is not something you print.\n\nIt sends you one way only. Coming home, a Hunter must walk from wherever the Winds leave them, at the edge of the Brisering.\n\nThe Tower Acquisition Guild was quick to call it the greatest gift to Hunters in a generation. The guild clerk says the long walk out past the gates is over. Hunters will step through in the morning and be deep in the miasma by noon.\n\nTinkerforge and the other workshops are said to be expecting a busy Judgment.\n\nThe bottom of the sheet is torn away, and with it the date."
+    },
+    "rank_slip": {
+      "look": "torn_page",
+      "difficulty": 1,
+      "title": "A rank slip",
+      "text": "Received of the Hunter Grem Hewer Hunters: the fee, in full, to sit for the rank of Apprentice.\n\nSat. Passed.\n\nBeneath the clerk's mark, in pencil: Took me three tries. Don't tell the trainer."
+    },
+    "hall_rubbing": {
+      "look": "tablet",
+      "difficulty": 2,
+      "title": "Words from the Hall of Hunters",
+      "text": "A rubbing taken from a stone in the Hall of Hunters. Most of the names have been worn too faint to read. Across the bottom, cut deeper than the rest:\n\nYOURS WAS A DANGEROUS OCCUPATION.\nANOTHER HUNTER ROSE TO CARRY YOUR MANTLE."
+    },
+    "retirees_gift": {
+      "look": "letter",
+      "difficulty": 1,
+      "title": "A letter left with a gift",
+      "text": "To whoever comes after me,\n\nI've retired. My knees decided it before I did. There's a blade in this with your name on it, or there will be, once you've earned one. There are shards too. Not many. Spend them on bandages before you spend them on anything with an edge.\n\nI'll be about the hall most days. If you want to learn something, I'll teach it cheap. If you want to hear about the time I nearly didn't come back, that's free, and you'll hear it whether you want to or not.\n\nDon't hunt tired. Don't hunt angry. And when the clerk says a contract is beneath you, take it anyway.\n\nDalmi Fencer Hunters"
+    },
+    "stash_note": {
+      "look": "torn_page",
+      "difficulty": 1,
+      "title": "A note in the stash",
+      "teaches": [
+        "old_hunters"
+      ],
+      "text": "If you're reading this, the chest is yours now, and I'm either in the Hall or under a rock somewhere past the Brisering. Either way: I left you what I could.\n\nOne more thing, and it isn't in the chest. Ask the Wayfinder for Old Hunter's ground sometime. You'll see why I never told the clerk."
+    },
+    "recovery_contract": {
+      "look": "scroll",
+      "difficulty": 2,
+      "title": "A recovery contract",
+      "text": "CONTRACT: RECOVERY.\n\nThe pack of the Hunter Yorka Archer Hunters, lost on a hunt. Her words for the Wayfinder are known and given below. Bring the pack home. Its shards are earnings and pay their dues. Its gear goes to whoever comes after her. What she found, the Guild will see to.\n\nThe words themselves have been cut out of the page with a knife."
+    },
+    "verdict_found": {
+      "look": "scroll",
+      "difficulty": 3,
+      "title": "A verdict, copied for the records",
+      "text": "Before one Judge of the Council for Higher Litigation and Precedent.\n\nThe matter: a Hunter brought home a broken artifact from the miasma. A merchant of the city said it was his, lost by his brother on the road many Judgments ago, and asked for it back.\n\nFound: the brother's loss was never reported, and the artifact was found beyond the Brisering, where nothing is anyone's. The merchant was not harmed by the finding of it. He is harmed only by wishing he had found it first. No victim, no crime.\n\nHeld: the artifact is the Hunter's. The Judge adds, for the record, that she would have held otherwise had the brother's mark been on it.\n\nA clerk has written in the margin: Cited four times since. Twice for, twice against."
+    },
+    "academy_exercise": {
+      "look": "torn_page",
+      "difficulty": 1,
+      "title": "An Academy exercise",
+      "text": "Name the three tiers of the People's Tower Kritarchy, from the bottom.\n\n1. The Enforcement Council. They catch you.\n2. The CHLP. Twelve of them. They decide what counts.\n3. The People. That's us.\n\nIn the margin, in a teacher's hand: Correct, but \"they catch you\" is not how we describe the Enforcement Council in this classroom."
+    },
+    "precedent_for_a_child": {
+      "look": "letter",
+      "difficulty": 2,
+      "title": "Precedent, explained to a child",
+      "text": "You asked me why the Judges talk about precedent so much, and I said I'd write it down properly, so here it is.\n\nWhen something happens that's never happened before, someone has to decide whether it was wrong. Once they've decided, the next person who does the same thing gets the same answer. That's precedent: the first answer becomes everyone's answer, until a better one is found.\n\nThat's why it matters who gets tried first. And it's why, when you're grown, you should never be the first to do anything foolish.\n\nYour aunt, who sat on a jury once and has never stopped talking about it"
+    },
+    "chorus_lecture": {
+      "look": "journal",
+      "difficulty": 4,
+      "title": "Lecture notes on the Chorus",
+      "text": "Notes, the lecture on sensitives.\n\n- About nineteen people in 1.3 million hear the Winds. Lecturer says most never know what they're hearing. They think it's ringing in the ears, or a song they half remember.\n- HEARING IS NOT USING. A sensitive hears Jodebris. A Chorus mage bends it. You can't be a mage without hearing first, but most who hear never become anything.\n- The Winds aren't alive. They don't want things. They act only when an artifact or a mage means them to. (She said this three times. Someone in the back row didn't believe her.)\n- Whisper Poet was both, and better at both than anyone since.\n- Question for next time: can a sensitive hear an artifact that's empty? Lecturer smiled and wouldn't say."
+    },
+    "failed_exam": {
+      "look": "torn_page",
+      "difficulty": 2,
+      "title": "An exam, failed",
+      "text": "Q. A Hunter repairs a cracked lantern in the field so she can see her way home. Is this practice?\nA. No.\n\nQ. An artificer takes apart three light artifacts, works out how they're made, and builds a fourth to sell. Registered?\nA. Should be.\n\nQ. Why does the law count victims who haven't been harmed?\nA.\n\nThe last answer is blank, and someone has drawn a small, unhappy face beside it."
+    },
+    "consignment_slip": {
+      "look": "torn_page",
+      "difficulty": 2,
+      "title": "Consignment, in a workshop's hand",
+      "text": "Consigned to the workshop by a Hunter:\none artifact, U, working once mended.\n\nHalf the repair fee, paid by the Hunter, up front.\nHalf the sale, paid to the Hunter, the same Pulse.\n\nUnder it, in a different hand and pressed very hard into the paper: I could have kept it."
+    },
+    "wayfinder_words": {
+      "look": "scroll",
+      "difficulty": 4,
+      "title": "On the Wayfinder's words",
+      "text": "For the Guild's study of the Wayfinder. Set down so that the next scholar starts where I stopped.\n\nThree words, always three. The first speaks of danger, the second of the land, the third of what you'll find there. The first two may describe or may do, but they may not both do: two doing-words together and the Wayfinder will not answer. The third is always a thing.\n\nThe same three words lead to the same place, every time. I have tested this more than I would like to admit. A place doesn't change because you've been there, and it doesn't care who asks.\n\nSome words every Hunter knows from their first day. The rest are learned: from rank, from writings, from those who came back. A word is worth more than shards to the right Hunter, and some Hunters guard theirs like a purse. I think that's foolish. We should know where our Hunters go.\n\nI have a list of words I believe exist and have never heard spoken. I'll keep it to myself until I'm sure. A scholar who prints a guess is not a scholar for long."
+    },
+    "lurker_warning": {
+      "look": "torn_page",
+      "difficulty": 1,
+      "title": "A Hunter's warning",
+      "teaches": [
+        "lurker"
+      ],
+      "text": "Whatever you do, if the words end in Lurker, look up. Not around. Up."
+    },
+    "waterskin": {
+      "look": "torn_page",
+      "difficulty": 2,
+      "title": "Scratched into a waterskin's leather",
+      "teaches": [
+        "endless"
+      ],
+      "text": "The writing runs around the seam, as if whoever made it kept turning the skin while they worked.\n\nENDLESS. IT NEVER STOPS. IT NEVER STOPS. IT\n\nThe rest is cut too deep to read."
+    },
+    "silence_page": {
+      "look": "journal",
+      "difficulty": 2,
+      "title": "A page from the miasma",
+      "teaches": [
+        "silence"
+      ],
+      "text": "Second hunt under these words, and it's as quiet as the first. No insects. No wind, though there's never much of that out here. My own feet sound too loud.\n\nI asked for Silence and I got it. I don't think I'll ask again."
+    },
+    "tusks_page": {
+      "look": "torn_page",
+      "difficulty": 1,
+      "title": "Two Hunters, one page",
+      "teaches": [
+        "tusks"
+      ],
+      "text": "In one hand: Tusks. Bring a spear.\n\nUnder it, in another: Bring a friend with a spear.\n\nUnder that, in the first hand again: Bring two."
+    },
+    "sensitives_letter": {
+      "look": "letter",
+      "difficulty": 3,
+      "title": "A Hunter who can hear",
+      "teaches": [
+        "historical"
+      ],
+      "text": "I've never told anyone at the Guild, because I don't want to be studied. But you asked, so: yes. I hear it. Not much out in the miasma, only a little, like someone singing two streets away. In the Brisering it's everywhere, and I've learned not to listen.\n\nThe reason I'm writing is the place the clerk sent me last. Historical ground. Out there, where there should be almost nothing to hear, it was louder than the plaza. Louder than the Wayfinder. I don't know what that means, and I don't think the masters do either.\n\nBurn this when you've read it."
+    },
+    "bermann_farewell": {
+      "look": "letter",
+      "difficulty": 3,
+      "title": "A Bermann's farewell",
+      "text": "Mother of my bedun,\n\nI am going walking. You know where. You told me the story of Whisper Poet before I could stand, and every Bermann child has dreamed of following her footsteps out of the west. Most of us outgrow it. I find I haven't.\n\nI won't take a caravan, and I won't take company. If I come back, you'll be the first I tell. If I don't, tell the little ones the truth: not many survive the walk, and that was never the point of it.\n\nKeep my place by the fire. Let someone sit in it."
+    },
+    "escort_terms": {
+      "look": "torn_page",
+      "difficulty": 1,
+      "title": "An escort's terms",
+      "text": "WANTED: a guard for the Towerway, west.\n\nWalk with us and keep us whole, and we'll pay when we're in. Lose us a crate to raiders and we'll pay half. Wander off and we'll pay nothing, and say so to everyone we meet.\n\nSigned with a caravan leader's mark, and a thumbprint in something that might be wine."
+    },
+    "igerste_letter": {
+      "look": "letter",
+      "difficulty": 2,
+      "title": "A letter from the eastern edge",
+      "text": "Dear cousin,\n\nYou keep asking when I'll come back to Bytorsskug, and the answer is, when the road gets shorter. Igerste is a long way out. On a clear Pulse you can still see Myligast from the end of our lane, but it looks smaller from here than you'd think anything that size could look.\n\nWe're well. The roof held. Tell your mother I'm eating.\n\nCome out and see us once, before you're old. I promise it's worth the walk."
+    },
+    "travellers_complaint": {
+      "look": "torn_page",
+      "difficulty": 2,
+      "title": "A traveller's complaint",
+      "text": "I left Bytorsskug in the long light of the Light Duel and came round the far side of Myligast into the dark of the other one. Nobody warned me. They should put it on the signposts: north of the Tower, the Duels are the other way round."
+    },
+    "contest_notice": {
+      "look": "torn_page",
+      "difficulty": 1,
+      "title": "A fishing contest, posted",
+      "text": "THE WATERMEN AND ANGLERS' GUILD\nA contest, on the river, this Cycle.\n\nHeaviest fish takes the purse. Weighed by the tackleman, written up by Ritla Angler Waters, whose book is final and who will not be argued with.\n\nSomeone has written underneath: She will, actually. She enjoys it."
     }
   }
 }

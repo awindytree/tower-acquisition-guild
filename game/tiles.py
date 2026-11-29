@@ -41,6 +41,9 @@ class TileType:
     joins: str = ""
     # Glyphs with a colour of their own, whatever colors says (e.g. white glints on water).
     glyph_colors: tuple = ()   # ((glyph, color), ...)
+    # Gives off light of its own (v0.112.0, Clover): lights itself and the cells around it in the
+    # dark, and can be seen from afar there (game/glow.py).
+    glow: bool = False
 
 
 TILE_TYPES: list[TileType] = [
@@ -200,6 +203,10 @@ TILE_TYPES: list[TileType] = [
              glyphs="╦", colors=((150, 150, 160),), bg=(26, 24, 26)),
     TileType("Judge's seat", "l", walkable=False, transparent=True,
              glyphs="╤", colors=((196, 160, 96),), bg=(36, 26, 16)),
+    # Clover (v0.112.0; the user's word): glowing green plants all through a place.
+    TileType("glowing clover", "y", walkable=True, transparent=True,
+             glyphs="♣♣\"", colors=((120, 235, 140), (90, 215, 120), (150, 245, 160)), bg=(12, 34, 18),
+             glow=True),
 ]
 
 SYMBOL_TO_INDEX: dict[str, int] = {t.symbol: i for i, t in enumerate(TILE_TYPES)}

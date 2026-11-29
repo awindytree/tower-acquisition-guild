@@ -119,6 +119,7 @@ def make_place(kw: Keywords, d: str, l: str, f: str):
         styles=tuple((s, float(wt)) for s, wt in styles.items()),
         rarity_chance=max(float(wd.get("rarity_chance", 0)) for wd in words),
         items=tuple(tuple(it) for wd in words for it in wd.get("items", [])),
+        plants=tuple((wd["plants"], float(wd.get("plant_share", 0.05))) for wd in words if wd.get("plants")),
         time=max(int(wd.get("time", 1)) for wd in words),
         alert=any(wd.get("alert") for wd in words),
         only=next((wd["only"] for wd in reversed(words) if wd.get("only")), ""))

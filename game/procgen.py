@@ -206,9 +206,30 @@ def scatter_extra(plan: AreaPlan, rng: random.Random, items) -> None:
                 plan.items.append((x, y, item_id, 1))
 
 
+def sow(plan: AreaPlan, rng: random.Random, symbol: str, share: float) -> None:
+    """Plants all through an area, for a place's words (Clover, v0.112.0): small clumps over about
+    `share` of its open ground, but never on the entry or the far end."""
+    rows = [list(r) for r in plan.rows]
+    h, w = len(rows), len(rows[0])
+    ground = [(x, y) for y in range(h) for x in range(w) if rows[y][x] in WALKABLE_FLOORS]
+    keep = {plan.entry, plan.far_end}
+    want = int(len(ground) * share)
+    rng.shuffle(ground)
+    done = 0
+    for cx, cy in ground:
+        if done >= want:
+            break
+        for dx, dy in [(0, 0)] + [(rng.randint(-1, 1), rng.randint(-1, 1)) for _ in range(rng.randint(1, 4))]:
+            x, y = cx + dx, cy + dy
+            if 0 <= x < w and 0 <= y < h and rows[y][x] in WALKABLE_FLOORS and (x, y) not in keep:
+                rows[y][x] = symbol
+                done += 1
+    plan.rows = ["".join(r) for r in rows]
+
+
 # ---- Helpers ----------------------------------------------------------------
-WALKABLE_FLOORS = set("c.,ger")       # (g tall grass, e mud, r reeds: v0.70.0)
-WALKABLE = set("c.,+><Hger")
+WALKABLE_FLOORS = set("c.,gery")      # (g tall grass, e mud, r reeds: v0.70.0; y glowing clover: v0.112.0)
+WALKABLE = set("c.,+><Hgery")       # (y glowing clover: v0.112.0)
 
 
 def _walkable(ch: str) -> bool:

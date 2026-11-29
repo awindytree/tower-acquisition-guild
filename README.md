@@ -238,8 +238,10 @@ how far you got. **Report them to the guild clerk** for a small fee; they go
 into the **Guild archive** (ask the clerk to see it): a bestiary, and
 scouting reports for each place. Notes you don't report die with you.
 
-Writings are in `data/writings.json`; the archive's numbers are at the top of
-`game/archive.py`.
+Writings are in `data/writings.json` (49 since v0.112.0, most written with the
+user: `claude/writings-drafts.md`, `claude/writings-batch1.md`; a line break in
+a text keeps lines apart, a blank line starts a paragraph); the archive's
+numbers are at the top of `game/archive.py`.
 
 ## Guild rank
 
@@ -1054,8 +1056,11 @@ area size, each word's effects, the words known at the start, and the words each
 rank teaches. **Since v0.70.0 any word can carry effects**, combined across the
 three: `creatures` (×), `favour`, `rarity_up`, `rarity_chance` (the prize one
 rarity higher), `writings` (×), `sight` (×), `items` (extra finds in each area),
-`time` (turns per step), `alert` (creatures awake and always noticing you) and
-`only` (one kind of creature only).
+`time` (turns per step), `alert` (creatures awake and always noticing you),
+`only` (one kind of creature only) and, since v0.112.0, `plants` with
+`plant_share` (a tile grown all through each area: **Clover**'s glowing
+clover, which lights its own patch in the dark and can be seen from afar there;
+a tile glows if its `glow` is set, `game/glow.py`).
 
 **Terrains** (v0.70.0): caves, ruins, forest, mountains, plains, **grassland**
 (open ground and wide swathes of tall grass, `ⁿ`, that you walk through but
@@ -1151,7 +1156,7 @@ data/
   sounds/             the sound effects and ambience loops (WAV; tools/sound/make_sounds.py)
   music/              music: the assistant's attempts (v0.102.0, v0.103.0)
   injuries.json       lasting injuries (what they do, how they heal)
-  writings.json       writings found on hunts (texts are placeholders)
+  writings.json       writings found on hunts
   aging.json          ages, rest between hunts, aging, old age
   story/              the story: quests, scenes, talk (see story/_README.md)
   rivals.json         rival Hunters (numbers, callings, how they talk)

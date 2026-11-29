@@ -447,6 +447,12 @@ class Engine:
         if gm.fog:
             radius = self.vision_range
             self.visible = fov.compute(gm.transparent, self.player.x, self.player.y, radius, CELL_ASPECT)
+            if gm.light == "dark":                  # (v0.112.0) glowing things are seen from afar
+                from game import glow
+                lit = glow.light(gm)
+                if lit is not None:
+                    far = fov.compute(gm.transparent, self.player.x, self.player.y, glow.SEE_FAR, CELL_ASPECT)
+                    self.visible = self.visible | (far & (lit > 0))
             gm.explored |= self.visible
 
     def end_turn(self) -> None:
@@ -1698,6 +1704,10 @@ class Engine:
             dist = np.hypot(xs + cam.map_x - self.player.x,
                             (ys + cam.map_y - self.player.y) * CELL_ASPECT)
             light = np.clip(1.0 - (dist / self.light_radius) * (1.0 - DARKEST), DARKEST, 1.0)
+            from game import glow                   # (v0.112.0) glowing plants light their own patch
+            lit = glow.view(gm, cam.map_x, cam.map_y, cam.width, cam.height)
+            if lit is not None:
+                light = np.maximum(light, lit)
             view["fg"] = (view["fg"] * light[..., None]).astype(np.uint8)
             view["bg"] = np.maximum(view["bg"] * light[..., None], VOID).astype(np.uint8)
 
