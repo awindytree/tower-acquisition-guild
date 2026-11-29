@@ -1398,12 +1398,9 @@ class ShopScreen:
                 rows.append((t.glyph, t.color, label, price, line.count > 0 and p.shards >= price))
             return rows
         rows = []
-        from game import gear
+        from game import shops
         for item in p.inventory.items:
-            price = self.shop.buy_price(item.type, gear.value(item))
-            if price is not None:
-                from game import bargaining
-                price = bargaining.paid(p, price)
+            price = shops.offer(p, self.shop, item)
             label = item.label + (" (equipped)" if p.is_equipped(item) else "")
             rows.append((item.type.glyph, item.type.color, label, price,
                          price is not None and not p.is_equipped(item)))

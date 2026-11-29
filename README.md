@@ -117,6 +117,12 @@ Fencer, an axe a Hewer, a war pick a Breaker, a bow an Archer; bare hands, a
 Brawler), counted by attacks and shots; before their first fight, it's the
 weapon they hold. The character sheet's Calling tab shows the split.
 
+The livings are `data/livings.json` (v0.108.0): each one's middle name, the
+word the sheet uses, a **perk** that holds only while it's your living (an
+Angler's fish sell for 10% more), and an optional **gate**, conditions that
+must hold as well as the income (for guild trades, like the Artificer to
+come). The design: `claude/design-livings.md`.
+
 Given names are built from the sound rules in `data/names.json`: sound
 classes, syllable patterns, and the consonant pairs allowed side by side.
 Edit those to change how names sound. A weapon's middle name is its

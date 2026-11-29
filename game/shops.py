@@ -64,14 +64,22 @@ def buy(player, item_type: ItemType, price: int, count: int = 1, tier: int = 0) 
     return True, f"You buy {bought} for {price} shard{'s' if price != 1 else ''}."
 
 
+def offer(player, shop: Shop, item) -> int | None:
+    """What the shop pays you for this item, or None: its price, Bargaining (v0.59.0), and your
+    calling's perk (v0.108.0: an Angler's fish sell for more; game/livings.py)."""
+    from game import bargaining, gear, livings
+    price = shop.buy_price(item.type, gear.value(item))
+    if price is None:
+        return None
+    price = bargaining.paid(player, price)
+    more = livings.sells_more(player, item.type.kind)
+    return max(1, round(price * (1 + more))) if more else price
+
+
 def sell(player, shop: Shop, index: int, stock=None) -> tuple[bool, str]:
     """Sell one. If the shop's stock is given, the item goes up for sale there at full value."""
     item = player.inventory.items[index]
-    from game import gear
-    price = shop.buy_price(item.type, gear.value(item))
-    if price is not None:
-        from game import bargaining                 # (v0.59.0)
-        price = bargaining.paid(player, price)
+    price = offer(player, shop, item)
     if price is None:
         reason = f"{shop.keeper.capitalize()} doesn't deal in artifacts. Try an Artificer's workshop." if item.type.kind == "artifact" else \
                  f"{shop.keeper.capitalize()} doesn't buy that."
@@ -83,6 +91,7 @@ def sell(player, shop: Shop, index: int, stock=None) -> tuple[bool, str]:
     from game import sound
     sound.play("pay")
     if stock is not None and item.catch is None:       # (fish go to the table, not back on sale)
+        from game import gear
         stock.add(item.type.id, gear.value(item), item.tier)
     return True, f"You sell {_a(item.label)} for {price} shard{'s' if price != 1 else ''}."
 

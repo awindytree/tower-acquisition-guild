@@ -5,6 +5,14 @@ lives in `game/version.py` and shows in the corner of the side panel.
 
 Versions 0.1 to 0.9 were numbered after the fact, one per milestone.
 
+## 0.108.0: The livings framework (2026-11-29)
+Stage 1 of the livings framework and the first callings (`claude/design-livings.md`; roadmap item 2). The user: income plus gates; small perks, 10% to start; the first callings are Outrider (caravan escorts), Butcher, Scholar and Trader, which come in the next stages; the Artificer is its own update after.
+- **The livings are data now:** `data/livings.json`. Each one has its middle name (hunting has none: the weapon you use most still decides), the word the character sheet uses, the affiliation it's done under (for surnames, later), a perk and an optional gate.
+- **Gates:** a living can need more than income (a flag, a skill rank, a Guild rank or a level). While its gate is shut, a living that holds the majority doesn't become yours, and the Calling tab says why. Nothing is gated yet.
+- **Perks hold only while it's your living.** The first: **an Angler's fish sell for 10% more**, at any shop that buys them. The Calling tab names your perk.
+- One price for a sale, shown in the shop and paid by it (`shops.offer`): the shop's rate, Bargaining, then the perk.
+- Test `tests/test_livings.py`: the majority rule, a gate, the Angler's perk in the shop and the sale, and saving.
+
 ## 0.107.0: The Academy's people (2026-11-28)
 Stage 3 of the Academy redesign (`claude/design-academy.md`). Every name and line is a placeholder: the lines only restate the lore (`claude/lore-notes.md`).
 - **Four real roles, each with a few things to ask about:**
