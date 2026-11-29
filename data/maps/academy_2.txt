@@ -1,0 +1,33 @@
+; The Academy, floor 2 (tools/academy/build_academy.py; plans in tools/academy/layout.py).
+;title=The Academy, second floor: classrooms
+;light=lit
+;safe=yes
+; Stairs, signs and locked doors (game/floors.py).
+;sign=23,9 The artifice lecture hall|The artifice lecture hall. Anyone may study artifice here.
+;sign=35,9 A classroom: the Starsong and letters|A classroom. The Starsong and letters (placeholder).
+;sign=50,9 A classroom: the Overland's history|A classroom. The history of the Overland (placeholder).
+;sign=25,12 A classroom: the creatures of the miasma|A classroom. The creatures of the miasma (placeholder).
+;sign=52,12 The teachers' common room|The teachers' common room (placeholder).
+;stairs=39,15 city
+;stairs=40,15 academy:3
+############################################################
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#######################t+##########t+#############t+########
+#####################......................................#
+#####################......................................#
+#########################t+######..............#####t+######
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#......}{......#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+############################################################

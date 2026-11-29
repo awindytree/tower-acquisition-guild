@@ -282,7 +282,15 @@ saved like the city. Walk onto stairs (`<` up, `>` down) to take them: no time
 passes. A **sign** (`■`) names a room: walk into it to read it, and travel-to and
 the look command call the room by it. A **locked door** says why it won't open.
 Map lines: `;stairs=x,y academy:2` (or `city`), `;sign=x,y Label|Text`,
-`;locked=x,y Text`. The Academy's floors come next (`claude/design-academy.md`).
+`;locked=x,y Text`.
+
+**The Academy** (v0.106.0), on the plaza's north edge, is the tallest building in
+Bytorsskug and the first with floors. Ground: the Great Hall, the library (the
+librarian) and the reading room. Second floor: classrooms, the artifice lecture
+hall among them. Third: laboratories (one sealed). Fourth: the courts and the
+Kritarchy's offices (the Judges' chambers are locked), with windows north to
+Myligast. Plans: `tools/academy/layout.py`; rebuild the floors above with
+`python tools/academy/build_academy.py` (the ground floor comes with the city).
 
 Quests, scenes,
 story lines in conversations, counters, story items and **key hunts** (story

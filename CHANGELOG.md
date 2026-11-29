@@ -5,6 +5,19 @@ lives in `game/version.py` and shows in the corner of the side panel.
 
 Versions 0.1 to 0.9 were numbered after the fact, one per milestone.
 
+## 0.106.0: The Academy rebuilt (2026-11-28)
+Stage 2 of the Academy redesign (`claude/design-academy.md`). The user: the tallest building in Bytorsskug, with floors of government offices, classrooms, courtrooms and laboratories; 4 floors; a bigger footprint; mostly open, a few doors locked. Every name and line is a placeholder, and the Academy's people (beyond the librarian) come in stage 3.
+- **A bigger outline, a T on its side** (user's choice: a full 60-wide block would have met the Tower Gate's road). The front stays 40 wide on the plaza's north edge. Behind it, a back hall 60 wide reaches west over what was open ground outside the wall. The wall's bulge now runs round the whole of it, from the map's top edge down to the old wall west of the plaza, and the strip west of the front is a lane.
+- **The ground floor:** the Great Hall across the front, three doorways onto the plaza (a double one in the middle), two rows of pillars, and the stairs up in the middle. Behind it, **the library** (the stacks, with the librarian by its door) and **the reading room**. Signs by both doors.
+- **The second floor, classrooms:** the artifice lecture hall, three classrooms and the teachers' common room.
+- **The third floor, laboratories:** the artifice laboratory, two more, the stores, and **a sealed laboratory**, locked ("Sealed by order of the CHLP. Something in there is still humming.").
+- **The fourth floor, the courts:** the full bench (the CHLP's twelve-seat courtroom), a courtroom for one-Judge trials, the records office, the clerk of the court's office, **the Judges' chambers** (locked), and **the north windows**, looking out at Myligast.
+- Each floor above: a corridor across the front, the stair hall in the middle (stairs down and up side by side), signs by every door. Travel-to lists the rooms, the look command names them.
+- **Only the city's north end changed** (x 84-151, rows 0-24, checked against the old map): every door and gate is still reachable, and the Wayfinder, Whisper Poet's statue and everyone else stand where they did. The librarian moved into the new library (125, 11).
+- **The plans** are `tools/academy/layout.py`, read by both builders: `tools/city_plan/build_city.py` (the ground floor) and the new `tools/academy/build_academy.py` (`data/maps/academy_2.txt` to `academy_4.txt`).
+- **Loading an older save** made somewhere that's now a wall or a shelf (inside the old Academy) moves the Hunter to the nearest floor.
+- Test `tests/test_academy.py`: the stairs on every floor lead both ways, every room but the locked ones is reachable from the stairs, every sign and locked door can be walked into, the librarian can be reached, travel-to upstairs, and the older-save move.
+
 ## 0.105.0: Floors (2026-11-28)
 Stage 1 of the Academy redesign (`claude/design-academy.md`; user: a building with multiple floors). The machinery only: nothing in the city uses it yet, so the game plays as before.
 - **Buildings can have floors.** A building's ground floor stays part of the city map. Each floor above is its own map, `data/maps/<building>_<n>.txt` (the Academy's second: `academy_2.txt`), loaded and saved like Ingenfjel and the stead: persistent, and what you leave there stays. Its id is `academy:2` (`game/floors.py`).

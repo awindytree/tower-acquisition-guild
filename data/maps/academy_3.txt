@@ -1,0 +1,34 @@
+; The Academy, floor 3 (tools/academy/build_academy.py; plans in tools/academy/layout.py).
+;title=The Academy, third floor: laboratories
+;light=lit
+;safe=yes
+; Stairs, signs and locked doors (game/floors.py).
+;sign=23,9 The artifice laboratory|The artifice laboratory. Broken artifacts on every bench.
+;sign=35,9 A laboratory|A laboratory (placeholder: its work is for later).
+;locked=51,9 Sealed by order of the CHLP. Something in there is still humming.
+;sign=50,9 A sealed laboratory|A sealed laboratory.
+;sign=25,12 A laboratory|A laboratory (placeholder: its work is for later).
+;sign=52,12 The stores|The laboratories' stores (placeholder).
+;stairs=39,15 academy:2
+;stairs=40,15 academy:4
+############################################################
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#######################t+##########t+#############tx########
+#####################......................................#
+#####################......................................#
+#########################t+######..............#####t+######
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#......}{......#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+############################################################

@@ -1,0 +1,35 @@
+; The Academy, floor 4 (tools/academy/build_academy.py; plans in tools/academy/layout.py).
+;title=The Academy, fourth floor: the courts
+;light=lit
+;safe=yes
+; Stairs, signs and locked doors (game/floors.py).
+;sign=23,9 The full bench|The Council for Higher Litigation and Precedent's great courtroom: twelve seats.
+;sign=35,9 A courtroom|A courtroom, for trials before one Judge.
+;locked=51,9 The Judges' chambers. A Judge's business is their own.
+;sign=50,9 The Judges' chambers|The Judges' chambers.
+;sign=25,12 The records office|The Kritarchy's records office (placeholder).
+;sign=52,12 The clerk of the court|The clerk of the court's office (placeholder).
+;stairs=39,15 academy:3
+;sign=8,0 The north windows|North, over the rooftops and the wall: Myligast, rising until it's lost from sight.
+;sign=18,0 The north windows|North, over the rooftops and the wall: Myligast, rising until it's lost from sight.
+########t#########t#########################################
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#######################t+##########t+#############tx########
+#####################......................................#
+#####################......................................#
+#########################t+######..............#####t+######
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#......}.......#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+############################################################

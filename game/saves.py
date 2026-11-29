@@ -343,9 +343,32 @@ def restore(engine: "Engine", data: dict) -> None:
     if site_here and not hunt and sites.known(site_here):   # in Ingenfjel, the stead or a Lost Ground (v0.74.0, v0.87.0)
         engine.site = site_here
         engine.change_map(sites.get(engine, site_here), player.x, player.y)
+    _unstick(engine)               # (a map rebuilt since the save, like the Academy in v0.106.0)
     if stale_hunt:
         engine.log("That hunt was saved by an older version of the game, and its areas can't be rebuilt. "
                    "You've made your way back to Bytorsskug; the contract is lost.")
     from game import lost_grounds
     lost_grounds.clear_work(engine)  # no work at a Lost Ground's words (v0.87.1)
     story.fire(engine, "load")     # the story catches up with a save from before it (v0.67.0)
+
+
+def _unstick(engine) -> None:
+    """If the save put the Hunter somewhere that's no longer floor (a persistent map rebuilt since, as the
+    Academy was in v0.106.0), move them to the nearest walkable cell no one stands on."""
+    from collections import deque
+    gm, p = engine.game_map, engine.player
+    if gm.in_bounds(p.x, p.y) and gm.is_walkable(p.x, p.y):
+        return
+    start = (min(max(p.x, 0), gm.width - 1), min(max(p.y, 0), gm.height - 1))
+    seen, q = {start}, deque([start])
+    while q:
+        x, y = q.popleft()
+        if gm.is_walkable(x, y) and not gm.npc_at(x, y) and not gm.monster_at(x, y):
+            p.x, p.y = x, y
+            engine.update_fov()
+            return
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (x + dx, y + dy)
+            if n not in seen and gm.in_bounds(*n):
+                seen.add(n)
+                q.append(n)

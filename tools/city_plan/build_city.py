@@ -20,6 +20,10 @@ town on the same plan.
 import random
 import sys
 from collections import deque
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "academy"))
+import layout as academy   # noqa: E402  (the Academy's floor plans, v0.106.0)
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/maps/city.txt"
 SEED = 11
@@ -41,23 +45,8 @@ WELL_PX = (433, 213)
 SUBURB_PX = (25, 285, 155, 485)    # outside the west gate
 BLOCK_W, BLOCK_H = 34, 15          # side streets stop splitting blocks below this size
 
-# The Academy: the largest building in the city, at its northernmost point, fronting the plaza.
-# The wall bulges north around it (the 2nd to 5th towers above). b = bookshelves, @ = the librarian.
-ACADEMY = [
-    "########################################",
-    "#bbbbbbbbbb..#............#..bbbbbbbbbb#",
-    "#............#.....@......#............#",
-    "#bbbb.bbbbb..#............#..bbbbb.bbbb#",
-    "#............#............#............#",
-    "#bbbb.bbbbb..#............#..bbbbb.bbbb#",
-    "#............+............+............#",
-    "#bbbb.bbbbb..#............#..bbbbb.bbbb#",
-    "#............#............#............#",
-    "#bbbb.bbbbb..#............#..bbbbb.bbbb#",
-    "#............#............#............#",
-    "#bbbbbbbbbb..#............#..bbbbbbbbbb#",
-    "#################+####+#################",
-]
+# The Academy (v0.106.0): the tallest building in the city, at its northernmost point, fronting the plaza.
+# Its plans are in tools/academy/layout.py (the floors above too); the wall bulges north around it.
 
 # The guild hall (redesigned v0.54.0, user: the clerk works from a small room behind a window).
 # Front hall: the two boards in its front corners (P, J: placed below), where you start (@).
@@ -86,8 +75,9 @@ WELL = cell(WELL_PX)
 SUBURB = (*cell(SUBURB_PX[:2]), *cell(SUBURB_PX[2:]))
 GX = (PLAZA[0] + PLAZA[2]) // 2 - len(GUILD[0]) // 2   # the guild hall, south of the plaza
 GY = PLAZA[3] + 3
-AX = (PLAZA[0] + PLAZA[2]) // 2 - len(ACADEMY[0]) // 2  # the Academy, its front on the plaza's north edge
-AY = PLAZA[1] - len(ACADEMY)
+AX, AY = academy.ORIGIN    # the Academy's outline: its front (x 20-59 of it) on the plaza's north edge
+assert AY + academy.H == PLAZA[1], "the Academy's front should stand on the plaza's north edge"
+assert AX + academy.FRONT_X0 == (PLAZA[0] + PLAZA[2]) // 2 - 20, "the front should be centred on the plaza"
 poly = [(x / SX, y / SY) for x, y in TOWERS]
 
 
@@ -525,7 +515,7 @@ g[start[1]][start[0]] = "@"
 # ---- Checks -------------------------------------------------------------------------
 # ---- The Academy, added last so the rest of the town stays as it was ----------------
 # The wall bulges north round it (towers at the corners), with a two-wide street inside.
-bx0, bx1, by0 = AX - 4, AX + len(ACADEMY[0]) + 3, AY - 3
+bx0, bx1, by0 = AX - 4, AX + academy.W + 3, AY - 3
 old_wall = {(x, y) for x, y in wall_cells if bx0 < x < bx1 and y <= PLAZA[1]}
 for x, y in old_wall:                         # the stretch of wall the Academy replaces
     g[y][x] = ","
@@ -535,14 +525,17 @@ bulge_wall = ([(bx0, y) for y in range(by0, bottom[bx0] + 1)] + [(bx1, y) for y 
 for x, y in bulge_wall:
     g[y][x] = "#"
 for x in range(bx0 + 1, bx1):                 # the street inside: along the top, then down both sides
-    for y in range(by0 + 1, AY + len(ACADEMY) + 1):
+    for y in range(by0 + 1, AY + academy.H + 1):
         if g[y][x] in ",T" or (x, y) in old_wall:
             near_wall = y <= by0 + 2 or x <= bx0 + 2 or x >= bx1 - 2
-            g[y][x] = ":" if near_wall or y >= AY + len(ACADEMY) - 1 else ","
-for dy, row in enumerate(ACADEMY):
+            g[y][x] = ":" if near_wall or y >= AY + academy.H - 1 else ","
+ground, academy_lines = academy.ground()
+for dy, row in enumerate(ground):
     for dx, ch in enumerate(row):
-        g[AY + dy][AX + dx] = "." if ch == "@" else ch
-LIBRARIAN = (AX + ACADEMY[2].index("@"), AY + 2)
+        if ch is not None:
+            g[AY + dy][AX + dx] = ch
+LIBRARIAN = next((AX + x, AY + y) for kind, x, y, who in academy_lines if kind == "npc" and who == "librarian")
+academy_map_lines = [f";{kind}={AX + x},{AY + y} {text}" for kind, x, y, text in academy_lines if kind != "npc"]
 
 seen, comps = components()
 home = seen[start]
@@ -798,6 +791,8 @@ header = [
     *window_lines,
     "; Monuments (data/monuments.json): walking into one reads it.",
     *monument_lines,
+    "; The Academy (tools/academy/layout.py): its signs, and the stairs to the floors above (game/floors.py).",
+    *academy_map_lines,
     "; The house that can be a Hunter's home (data/homes.json).",
     *home_lines,
     *[f";item={x},{y} {item} {n}" for (x, y), item, n in items],
