@@ -5,6 +5,15 @@ lives in `game/version.py` and shows in the corner of the side panel.
 
 Versions 0.1 to 0.9 were numbered after the fact, one per milestone.
 
+## 0.109.0: Outrider, Butcher and Scholar (2026-11-29)
+Stage 2 of the livings framework (`claude/design-livings.md`). Three new callings, each earned by more than half of your last 1,000 shards, each with a 10% perk while it's yours (user). Names: the user's; the sheet's wording is a placeholder.
+- **Outrider** (user's name: the work is guarding): **escort pay** when a caravan you guarded gets in. Perk: **caravans offer you 10% more** to guard them.
+- **Butcher:** **selling creature parts** (hides, sinew, bone, fangs, plates and the like) to any shop or caravan. Perk: **they sell for 10% more.** Iron scrap, black iron and vinewood aren't from a creature, so they still count as hunting (`data/livings.json`, butchery's `not`).
+- **Scholar:** **the library's pay** for writings. Perk: **the librarian pays 10% more** (the price a writing shows says so).
+- The Calling tab shows the new shares and perks.
+- **Fixed: `game/version.py` was empty in 0.108.0** (the assistant's edit wiped it), so 0.108.0 wouldn't start. It's back, at 0.109.0.
+- `tests/test_livings.py` checks each new calling: its source, the name, the perk, and iron scrap counting as hunting.
+
 ## 0.108.0: The livings framework (2026-11-29)
 Stage 1 of the livings framework and the first callings (`claude/design-livings.md`; roadmap item 2). The user: income plus gates; small perks, 10% to start; the first callings are Outrider (caravan escorts), Butcher, Scholar and Trader, which come in the next stages; the Artificer is its own update after.
 - **The livings are data now:** `data/livings.json`. Each one has its middle name (hunting has none: the weapon you use most still decides), the word the character sheet uses, the affiliation it's done under (for surnames, later), a perk and an optional gate.

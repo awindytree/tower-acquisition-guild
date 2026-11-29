@@ -119,8 +119,17 @@ def _perk(player) -> dict:
     return entry(getattr(player, "living", "hunting")).get("perk", {})
 
 
-def sells_more(player, kind: str) -> float:
-    """How much more an item of this kind sells for (0.1 = 10%)."""
+def creature_part(item_type) -> bool:
+    """A material from a creature (the Butcher's trade), not iron or vine (livings.json: butchery's "not")."""
+    return item_type.kind == "material" and item_type.id not in entry("butchery").get("not", [])
+
+
+def sells_more(player, item_type) -> float:
+    """How much more an item of this type sells for (0.1 = 10%), by its kind; materials only if from
+    a creature."""
+    kind = item_type.kind
+    if kind == "material" and not creature_part(item_type):
+        return 0.0
     return float(_perk(player).get("sells", {}).get(kind, 0))
 
 
@@ -138,13 +147,16 @@ def perk_line(player) -> str | None:
     pk = _perk(player)
     bits = [f"{_kind(k)} sell for {round(v * 100)}% more" for k, v in pk.get("sells", {}).items()]
     if pk.get("pays"):
-        bits.append(f"{word(player.living)} pays {round(pk['pays'] * 100)}% more")
+        bits.append(f"{PAYS.get(player.living, word(player.living))} {round(pk['pays'] * 100)}% more")
     bits += [f"your {s.capitalize()} counts {n} rank{'s' if n != 1 else ''} higher" for s, n in pk.get("skills", {}).items()]
     return ("Your calling's perk: " + ", ".join(bits) + ".") if bits else None
 
 
+PAYS = {"escorting": "caravans pay you", "scholarship": "the library pays you"}
+
+
 def _kind(k: str) -> str:
-    return {"fish": "Fish", "material": "Materials"}.get(k, k.capitalize())
+    return {"fish": "Fish", "material": "Creature parts"}.get(k, k.capitalize())
 
 
 def sheet_line(player) -> str:

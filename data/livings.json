@@ -1,5 +1,8 @@
 {
   "_comment": "How a Hunter can make their living (game/livings.py; design: claude/design-livings.md). The middle name follows whichever living earns more than half of the last 1,000 shards (user). Each entry: name (the middle name; null for hunting, where the weapon used most decides), word (for the character sheet), affiliation (the surname that work is done under, for a later update; null if none), perk (only while it's your living: sells = item kinds that sell for this much more; pays = this source's own pay is this much more; skills = skill ranks counted this many higher), gate (conditions that must also hold, in the dialogue format: flag:hunter:..., skill:id:n, rank:n, level:n; why = what the sheet says while it's shut). Perks are 10% to start (user, 2026-11-28). Names, words and perks are placeholders unless the comment says otherwise.",
   "hunting": {"name": null, "word": "hunting", "affiliation": "Hunters", "perk": {}},
-  "fishing": {"name": "Angler", "word": "fishing", "affiliation": "Waters", "perk": {"sells": {"fish": 0.1}}}
+  "fishing": {"name": "Angler", "word": "fishing", "affiliation": "Waters", "perk": {"sells": {"fish": 0.1}}},
+  "escorting": {"name": "Outrider", "word": "escorting caravans", "affiliation": null, "perk": {"pays": 0.1}, "_note": "Outrider: the user's name (2026-11-28). Escort pay when a caravan gets in."},
+  "butchery": {"name": "Butcher", "word": "selling creature parts", "affiliation": null, "perk": {"sells": {"material": 0.1}}, "not": ["iron_scrap", "black_iron", "vinewood"], "_note": "Butcher: the user's pick. Selling materials (creature parts) to any shop or caravan; not: materials that aren't from a creature, which count as hunting and get no perk."},
+  "scholarship": {"name": "Scholar", "word": "scholarship", "affiliation": "Academy", "perk": {"pays": 0.1}, "_note": "Scholar: the user's pick. The library's pay for writings; Academy is a placeholder affiliation, as the librarian's surname is."}
 }

@@ -72,8 +72,17 @@ def offer(player, shop: Shop, item) -> int | None:
     if price is None:
         return None
     price = bargaining.paid(player, price)
-    more = livings.sells_more(player, item.type.kind)
+    more = livings.sells_more(player, item.type)
     return max(1, round(price * (1 + more))) if more else price
+
+
+def source_of(item) -> str:
+    """The living a sale counts toward (game/livings.py): fish are fishing, materials (creature parts)
+    are the Butcher's (v0.109.0), everything else is hunting."""
+    if item.catch is not None:
+        return "fishing"
+    from game import livings
+    return "butchery" if livings.creature_part(item.type) else "hunting"
 
 
 def sell(player, shop: Shop, index: int, stock=None) -> tuple[bool, str]:
@@ -87,7 +96,7 @@ def sell(player, shop: Shop, index: int, stock=None) -> tuple[bool, str]:
     if player.is_equipped(item):
         return False, f"Take off the {item.type.name} before selling it."
     player.inventory.remove(index, 1)
-    player.earn(price, "fishing" if item.catch is not None else "hunting")
+    player.earn(price, source_of(item))
     from game import sound
     sound.play("pay")
     if stock is not None and item.catch is None:       # (fish go to the table, not back on sale)

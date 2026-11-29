@@ -230,7 +230,8 @@ def pay_for(engine, c) -> int:
     from game import journey
     e = data()["escort"]
     left = (len(path(engine)) - 1 - c["pos"]) if c["dir"] == 1 else c["pos"]
-    return round(e["base"] + e["per_km"] * left * journey.KM_X)
+    from game import livings                   # (v0.109.0) an Outrider is paid 10% more
+    return round((e["base"] + e["per_km"] * left * journey.KM_X) * (1 + livings.pays_more(engine.player, "escorting")))
 
 
 def act(engine, what: str) -> None:
@@ -320,7 +321,7 @@ def arrive(engine, c, where: str) -> None:
     share = es["with"] / max(1, es["steps"])
     if share >= data()["escort"]["share"]:
         pay = es["pay"] // 2 if es["crate"] else es["pay"]
-        engine.player.earn(pay)
+        engine.player.earn(pay, "escorting")      # (v0.109.0) the Outrider's living
         engine.log(f"{c['leader']}'s caravan is safely in. They pay you {pay} shards"
                    + (", less for the crate the raiders took." if es["crate"] else "."))
     else:

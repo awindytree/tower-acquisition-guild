@@ -105,7 +105,10 @@ def plan_hunt(engine, contract) -> list:
 def payment(engine, item_type) -> int:
     s = settings(engine)
     pay = s["pay_per_difficulty"] * item_type.writing["difficulty"]
-    return pay * s.get("read_bonus", 2) if item_type.id in engine.player.read_writings else pay
+    pay = pay * s.get("read_bonus", 2) if item_type.id in engine.player.read_writings else pay
+    from game import livings                   # (v0.109.0) a Scholar is paid 10% more
+    more = livings.pays_more(engine.player, "scholarship")
+    return round(pay * (1 + more)) if more else pay
 
 
 def hand_in(engine) -> str:
@@ -123,7 +126,7 @@ def hand_in(engine) -> str:
             engine.library.append(item.type.id)
         p.inventory.items.remove(item)
     if total:
-        p.earn(total)
+        p.earn(total, "scholarship")            # (v0.109.0) the Scholar's living
     n = len(found) - len(copies)
     out = []
     if n:

@@ -121,7 +121,11 @@ The livings are `data/livings.json` (v0.108.0): each one's middle name, the
 word the sheet uses, a **perk** that holds only while it's your living (an
 Angler's fish sell for 10% more), and an optional **gate**, conditions that
 must hold as well as the income (for guild trades, like the Artificer to
-come). The design: `claude/design-livings.md`.
+come). The design: `claude/design-livings.md`. The callings so far: Angler
+(fishing), **Outrider** (escort pay from caravans: caravans pay 10% more),
+**Butcher** (selling creature parts: they sell for 10% more; iron and vine
+aren't creature parts) and **Scholar** (the library's pay for writings: it
+pays 10% more).
 
 Given names are built from the sound rules in `data/names.json`: sound
 classes, syllable patterns, and the consonant pairs allowed side by side.
