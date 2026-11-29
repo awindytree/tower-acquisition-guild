@@ -499,13 +499,14 @@ def city_phase(e, rec) -> None:
     for item_id, n in want.items():
         while p.inventory.count_of(item_id) < n:
             line = next((l for l in stock.shown() if l.item_id == item_id), None)
-            if line is None or not spend(line.price):
+            price = shops_mod.charge(p, "supplier", line) if line is not None else 0   # (v0.111.0: today's price)
+            if line is None or not spend(price):
                 break
-            ok, _ = shops_mod.buy(p, cat[item_id], line.price, line.bundle)
+            ok, _ = shops_mod.buy(p, cat[item_id], price, line.bundle)
             if not ok:
                 break
             stock.take(line, e.day)
-            cost["supplies"] += line.price
+            cost["supplies"] += price
     # Sit for the next rank when ready and it can be afforded on top of the dues.
     from game import ranks
     nxt = ranks.next_rank(p)
@@ -576,10 +577,11 @@ def city_phase(e, rec) -> None:
                    and score(cat[l.item_id], l.tier) > cur_score and p.shards - l.price >= reserve + keep]
         if options:
             line = max(options, key=lambda l: score(cat[l.item_id]))
-            ok, _ = shops_mod.buy(p, cat[line.item_id], line.price, line.bundle)
+            price = shops_mod.charge(p, "supplier", line)                   # (v0.111.0: today's price)
+            ok, _ = shops_mod.buy(p, cat[line.item_id], price, line.bundle)
             if ok:
                 stock.take(line, e.day)
-                cost["gear"] += line.price
+                cost["gear"] += price
                 new = p.inventory.items[index_of(p, line.item_id)]
                 p.equip(new)
                 rec["bought"].append(line.item_id)
@@ -684,7 +686,8 @@ def summary(p) -> dict:
             "weapon": p.equipped["weapon"].type.id if "weapon" in p.equipped else None,
             "armor": p.equipped["armor"].type.id if "armor" in p.equipped else None,
             "injuries": [i.id for i in p.injuries], "talents": list(p.talents), "rank": p.rank,
-            "skills": {sid: st.rank for sid, st in p.skills.items() if st.rank > 1}}
+            "skills": {sid: st.rank for sid, st in p.skills.items() if st.rank > 1},
+            "living": p.living, "income": dict(p.income)}   # (v0.111.0: how the shards were made)
 
 
 def run(hunters: int, hunts: int, seed: int, region: str | None) -> dict:

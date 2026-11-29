@@ -1367,7 +1367,7 @@ def buy_from(engine, vendor_id: str, index: int) -> tuple[bool, str]:
     if line.count <= 0:
         return False, "Sold out. More should come in before long."
     from game import bargaining
-    ok, msg = shops.buy(engine.player, engine.catalogue[line.item_id], bargaining.pay(engine.player, line.price), line.bundle,
+    ok, msg = shops.buy(engine.player, engine.catalogue[line.item_id], shops.charge(engine.player, vendor_id, line), line.bundle,
                         line.tier)
     if ok:
         stock.take(line, engine.day)
@@ -1393,8 +1393,9 @@ class ShopScreen:
                 t = engine.catalogue[line.item_id]
                 what = t.label(line.bundle) + (f" +{line.tier}" if line.tier else "")
                 label = f"{what}  x{line.count}" if line.count else f"{what}  (sold out)"
-                from game import bargaining
-                price = bargaining.pay(p, line.price)
+                from game import prices, shops
+                label += " " + prices.arrow(self.shop.id, line.item_id) if prices.arrow(self.shop.id, line.item_id) else ""
+                price = shops.charge(p, self.shop.id, line)
                 rows.append((t.glyph, t.color, label, price, line.count > 0 and p.shards >= price))
             return rows
         rows = []
@@ -1402,6 +1403,9 @@ class ShopScreen:
         for item in p.inventory.items:
             price = shops.offer(p, self.shop, item)
             label = item.label + (" (equipped)" if p.is_equipped(item) else "")
+            from game import prices
+            if price is not None and prices.arrow(self.shop.id, item.type.id):
+                label += " " + prices.arrow(self.shop.id, item.type.id)
             rows.append((item.type.glyph, item.type.color, label, price,
                          price is not None and not p.is_equipped(item)))
         return rows
@@ -1730,11 +1734,13 @@ class WorkshopScreen:
             for r, (t, line) in enumerate(rows[first : first + visible]):
                 row, bg = y + 3 + r, HIGHLIGHT if first + r == self.selected else BG
                 console.rgb["bg"][x + 1 : x + w - 1, row] = bg
-                from game import bargaining
-                price = bargaining.pay(p, line.price)
+                from game import prices, shops
+                price = shops.charge(p, self.workshop.id, line)
                 ok = line.count > 0 and p.shards >= price
                 console.print(x + 2, row, t.glyph, fg=t.color, bg=bg)
                 name = f"{t.name}  x{line.count}" if line.count else f"{t.name}  (sold out)"
+                if prices.arrow(self.workshop.id, line.item_id):
+                    name += " " + prices.arrow(self.workshop.id, line.item_id)
                 console.print(x + 4, row, name[: w - 18], fg=TEXT if ok else CANT, bg=bg)
                 tag = f"{price} ♦"
                 console.print(x + w - 2 - len(tag), row, tag, fg=TEXT if ok else CANT, bg=bg)

@@ -1,5 +1,5 @@
 {
-  "_comment": "Shops, by id. A shopkeeper is placed in a map file with a line like ;npc=x,y supplier (the id). stock: what the shop sells. Each entry: id, max (how many it holds when fully stocked), restock (Pulses to restock one; a completed hunt and the rest after it is about a Reckon, 81 Pulses), and optionally price (default: the item's value) and bundle (how many come with one purchase; count and price are per bundle). Stock is limited and persistent (world state). Things a Hunter sells to the shop go up for sale there at full value. buys: kinds of item the shop will buy, at sell_rate of their value (rounded down, at least 1). Artifacts and keys are never bought. Names and numbers are PLACEHOLDERS.",
+  "_comment": "Shops, by id. A shopkeeper is placed in a map file with a line like ;npc=x,y supplier (the id). stock: what the shop sells. Each entry: id, max (how many it holds when fully stocked), restock (Pulses to restock one; a completed hunt and the rest after it is about a Reckon, 81 Pulses), and optionally price (default: the item's value) and bundle (how many come with one purchase; count and price are per bundle). Stock is limited and persistent (world state). Things a Hunter sells to the shop go up for sale there at full value. buys: kinds of item the shop will buy, at sell_rate of their value (rounded down, at least 1). Artifacts and keys are never bought. Prices move (v0.111.0, game/prices.py): what a shop charges and pays drifts each Pulse, from half to double. Goods from afar (kind trade) sell best away from home. Names and numbers are PLACEHOLDERS.",
   "supplier": {
     "name": "The Supplier",
     "keeper": "the supplier",
@@ -10,6 +10,8 @@
         "max": 5,
         "restock": 81
       },
+      {"id": "smoked_fish", "max": 6, "restock": 27},
+      {"id": "academy_paper", "max": 4, "restock": 54},
       {
         "id": "healing_tonic",
         "max": 2,
@@ -166,7 +168,8 @@
       "consumable",
       "material",
       "treasure",
-      "misc"
+      "misc",
+      "trade"
     ],
     "sell_rate": 0.5
   },

@@ -5,6 +5,20 @@ lives in `game/version.py` and shows in the corner of the side panel.
 
 Versions 0.1 to 0.9 were numbered after the fact, one per milestone.
 
+## 0.111.0: Prices that move, and goods from afar (2026-11-29)
+Stage 4 of the livings framework (`claude/design-livings.md`). The user: shop prices fluctuate Pulse to Pulse, a little at a time, but over a Cycle or a Reckon an item's value can swing wildly, so patient traders can turn impressive profits; plus goods from afar. Settings (user): **half to double**; **everything shops trade**; **far in about half a Judgment**; **each shop on its own**.
+- **Prices move** (`game/prices.py`). Every shop's price for every item (what it charges and what it pays) drifts: about a third of a percent a Pulse, a quarter either way over a Reckon, and from low to high over half a Judgment. Each shop and each caravan moves on its own.
+- A price on a given Pulse is always the same: it follows the world's **price seed**, saved with the city (a new world, new prices; an older save gets seed 0). Nothing else needs saving.
+- **The shop screen** marks a price with **↑** or **↓** when it has risen or fallen over the last Cycle (the supplier, the quartermaster, the tackle shop, the fishmonger, the caravans and the workshops).
+- **Goods from afar**, a new kind of item, **trade** (placeholders):
+  - from the western deserts, on the caravans: a jar of desert spice, a bolt of desert cloth, a string of desert glass;
+  - from the city, at the supplier: a side of smoked fish, a ream of Academy paper.
+  - Away from home they sell for **90% of value** (as it stands), against a shop's usual rate at home: city shops pay well for the caravans' goods, caravans for the city's.
+- So **a Trader can profit now**: buy low, wait, sell high, or carry goods to where they're wanted.
+- The balance bot buys at the day's prices and records each Hunter's living and income.
+- **The balance check** (bot, 3 Hunters × 12 hunts): playing as a Hunter, 83–98% of shards come from hunting. Two callings can't be reached by any play yet: **the Scholar** (the library pays once per writing, 156 shards at most for all twelve, and more than half of 1,000 is needed) and in practice **the Butcher** (even selling every material, 5–15%). Left for the user's call.
+- Test `tests/test_prices.py`: the range, a Pulse's small step and the big swings, each shop on its own, the shops following, goods from afar, a Trader's profit, and the seed saved.
+
 ## 0.110.0: The Trader (2026-11-29)
 Stage 3 of the livings framework (`claude/design-livings.md`).
 - **A bought item remembers what you paid** for it (saved with it). In a stack of found and bought pieces, the stack remembers how many were bought and for how much, and the bought ones are sold first.

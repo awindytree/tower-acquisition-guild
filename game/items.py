@@ -12,7 +12,7 @@ from pathlib import Path
 from game.tiles import Color
 
 ITEM_KINDS = ("weapon", "armor", "consumable", "material", "treasure", "key", "artifact", "misc", "writing",
-              "trophy", "tackle", "fish")   # trophy (v0.61.0): a corpse hauled whole; tackle and fish (v0.94.0)
+              "trophy", "tackle", "fish", "trade")   # trophy (v0.61.0): a corpse hauled whole; tackle and fish (v0.94.0)
 ARTIFACT_GLYPH = "☼"
 
 # What the current Hunter knows: the broken artifacts they've identified and the

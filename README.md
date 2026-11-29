@@ -130,6 +130,16 @@ you bought; a bought item remembers what you paid, and only the profit is
 earned, so only the profit pays dues; a Trader's Bargaining counts one rank
 higher).
 
+**Prices move** (v0.111.0, `game/prices.py`). Every shop's price for every
+item drifts a little each Pulse, and over a few Reckons it can wander from
+half its usual value to double. Each shop's prices move on their own, and a
+price on a given Pulse is always the same (it follows the world's price seed,
+saved with the city). The shop screen marks a price with ↑ or ↓ when it has
+risen or fallen over the last Cycle. **Goods from afar** (spice, cloth and
+glass from the western deserts, on the caravans; smoked fish and Academy paper
+from the supplier) sell for 90% of value away from home, against a shop's
+usual rate at home: buy them cheap and wait, and a Trader can turn a profit.
+
 Given names are built from the sound rules in `data/names.json`: sound
 classes, syllable patterns, and the consonant pairs allowed side by side.
 Edit those to change how names sound. A weapon's middle name is its

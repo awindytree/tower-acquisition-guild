@@ -31,7 +31,10 @@ class Shop:
         if item_type.kind in NEVER_BOUGHT or item_type.kind not in self.buys or item_type.id == "shard" \
                 or item_type.properties.get("lost_pack"):
             return None
-        return max(1, int((item_type.value if value is None else value) * self.sell_rate))
+        from game import prices                 # (v0.111.0) prices move; goods from afar sell best away
+        rate = prices.AWAY_RATE if prices.away(self.id, item_type) else self.sell_rate
+        worth = (item_type.value if value is None else value) * prices.factor(self.id, item_type.id)
+        return max(1, int(worth * rate))
 
 
 def load_shops(path: str | Path, catalogue: Catalogue) -> dict[str, Shop]:
@@ -62,6 +65,13 @@ def buy(player, item_type: ItemType, price: int, count: int = 1, tier: int = 0) 
     sound.play("pay")
     bought = what if count > 1 else _a(item_type.name)
     return True, f"You buy {bought} for {price} shard{'s' if price != 1 else ''}."
+
+
+def charge(player, vendor_id: str, line) -> int:
+    """What a vendor charges you for a line of its stock: its price as it stands today (v0.111.0,
+    game/prices.py), then Bargaining."""
+    from game import bargaining, prices
+    return bargaining.pay(player, max(1, round(line.price * prices.factor(vendor_id, line.item_id))))
 
 
 def offer(player, shop: Shop, item) -> int | None:

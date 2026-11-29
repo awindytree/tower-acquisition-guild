@@ -1,5 +1,5 @@
 {
-  "_comment": "Every item type in the game. Values are in shards. The key (e.g. short_sword) is the id used in player.json and map files. kind is one of: weapon, armor, consumable, material, treasure, key, artifact, misc. properties is free-form, for game rules to read later. A weapon's calling is the middle name it gives a Hunter who wields it (Ylfa Fencer Hunters).",
+  "_comment": "Every item type in the game. Values are in shards. The key (e.g. short_sword) is the id used in player.json and map files. kind is one of: weapon, armor, consumable, material, treasure, key, artifact, misc, trade (v0.111.0: goods from afar or from the city, with a property from: afar or city, that sell best away from home). properties is free-form, for game rules to read later. A weapon's calling is the middle name it gives a Hunter who wields it (Ylfa Fencer Hunters).",
 
   "short_sword": {
     "name": "short sword", "glyph": "↓", "color": [200, 200, 215], "kind": "weapon",
@@ -1200,5 +1200,30 @@
     "name": "the Turning", "kind": "artifact", "rarity": "unique", "working": true,
     "description": "It turns again, and so does all you learn.",
     "value": 5600, "properties": {"bonus": {"xp": 25}, "use": "unrest", "pulses": 27, "uses_per_hunt": 1}
+  },
+  "desert_spice": {
+    "name": "jar of desert spice", "plural": "jars of desert spice", "glyph": "%", "color": [200, 120, 60], "kind": "trade",
+    "description": "Ground red spice from the western deserts, carried in on the Towerway's caravans. Bytorsskug's shops pay well for it. (Trade goods: placeholder.)",
+    "value": 18, "stackable": true, "properties": {"from": "afar"}
+  },
+  "desert_cloth": {
+    "name": "bolt of desert cloth", "plural": "bolts of desert cloth", "glyph": "≡", "color": [210, 180, 110], "kind": "trade",
+    "description": "Fine woven cloth from the western deserts, carried in on the Towerway's caravans. Bytorsskug's shops pay well for it. (Trade goods: placeholder.)",
+    "value": 30, "stackable": true, "properties": {"from": "afar"}
+  },
+  "desert_glass": {
+    "name": "string of desert glass", "plural": "strings of desert glass", "glyph": "°", "color": [140, 200, 210], "kind": "trade",
+    "description": "Beads of coloured glass from the western deserts, carried in on the Towerway's caravans. Bytorsskug's shops pay well for them. (Trade goods: placeholder.)",
+    "value": 12, "stackable": true, "properties": {"from": "afar"}
+  },
+  "smoked_fish": {
+    "name": "side of smoked fish", "plural": "sides of smoked fish", "glyph": "ƒ", "color": [170, 120, 80], "kind": "trade",
+    "description": "River fish, smoked and wrapped in Bytorsskug. The caravans pay well for it, to carry down the Towerway. (Trade goods: placeholder.)",
+    "value": 10, "stackable": true, "properties": {"from": "city"}
+  },
+  "academy_paper": {
+    "name": "ream of Academy paper", "plural": "reams of Academy paper", "glyph": "=", "color": [225, 220, 200], "kind": "trade",
+    "description": "Good pressed paper, cut and sold in Bytorsskug. The caravans pay well for it, to carry down the Towerway. (Trade goods: placeholder.)",
+    "value": 16, "stackable": true, "properties": {"from": "city"}
   }
 }

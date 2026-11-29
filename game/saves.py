@@ -166,6 +166,7 @@ def capture(engine: "Engine") -> dict:
             "stash": engine.stash.to_list(),   # the guild stash outlives Hunters
             "stocks": {vid: st.to_list() for vid, st in engine.stocks.items()},
             "flags": sorted(engine.world_flags),
+            "price_seed": engine.price_seed,   # (v0.111.0) how the world's prices move
             "words": sorted(engine.words),
             "brisering": ({"explored": _pack(engine._brisering.explored), "steps": getattr(engine, "bris_steps", 0),
                            "here": engine.in_brisering()}
@@ -274,6 +275,7 @@ def restore(engine: "Engine", data: dict) -> None:
                                        STASH_SLOTS + _works.effect_of(world.get("works"), "stash_slots"))
     from game.stock import Stock
     engine.world_flags = set(world.get("flags", []))
+    engine.price_seed = int(world.get("price_seed", 0))   # (an older save: seed 0)
     engine.words = set(world["words"]) if "words" in world else set(engine.regions.keywords.start)
     engine.words &= set(engine.regions.keywords.all_ids())
     player.contract = contract_from_dict(engine, data["player"].get("contract"))

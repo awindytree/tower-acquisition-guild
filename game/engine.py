@@ -190,6 +190,9 @@ class Engine:
         self.sites, self.site, self.site_return, self.site_items = {}, None, None, {}   # (game/sites.py)
         self.stocks: dict = {}               # vendor id -> Stock (shops and workshops); world state
         self.world_flags: set = set()        # conversation flags that belong to the city (outlive Hunters)
+        self.price_seed = random.randrange(1 << 30)   # (v0.111.0) how this world's prices move (game/prices.py)
+        from game import prices
+        prices.bind(self)
         self.explore_seen_items: set = set() # spots auto-explore has already walked to (this area)
         game_map.place_items(catalogue)
         self.place_npcs(game_map)
@@ -1088,6 +1091,7 @@ class Engine:
         self.sites, self.site, self.site_return, self.site_items = {}, None, None, {}
         self.reset_stocks()
         self.world_flags = set()
+        self.price_seed = random.randrange(1 << 30)   # (a new world, new prices)
         self.words = set(self.regions.keywords.start)
         if getattr(self, "_brisering", None) is not None:   # a new world: the Brisering unexplored
             self._brisering.explored[:] = False
