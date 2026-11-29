@@ -11,12 +11,15 @@ STEP = 0.03
 
 
 def rank(player) -> int:
+    """Bargaining's rank for prices: the skill's, and one higher for a Trader (v0.110.0, game/livings.py)."""
     if player is None:
         return 1
     try:
-        return player.skill(SKILL).rank
+        r = player.skill(SKILL).rank
     except KeyError:
         return 1
+    from game import livings
+    return r + livings.skill_bonus(player, SKILL)
 
 
 def pay(player, price: int) -> int:

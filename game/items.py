@@ -186,6 +186,7 @@ class Item:
     tier: int = 0               # weapons and armour (v0.75.0, game/gear.py): +0 and up, no ceiling
     traits: list = field(default_factory=list)   # trait ids, rolled at +5, +10... (stage 3)
     catch: dict | None = None   # a fish (v0.94.0, game/fishing.py): {"kg", "quirk", "water", "day"}
+    bought: list | None = None  # (v0.110.0, the Trader) [units bought, shards paid for them]; the rest were found
 
     @property
     def slots(self) -> int:
@@ -225,22 +226,17 @@ class Item:
     # ---- Saving ---------------------------------------------------------
     def to_entry(self) -> list:
         """[id, count], then the charge (or None), the trophy data (or None), the gear
-        {"tier", "traits"} (v0.75.0) and a fish's catch (v0.94.0), as far as there are any."""
-        e = [self.type.id, self.count]
+        {"tier", "traits"} (v0.75.0), a fish's catch (v0.94.0) and what was paid for it (v0.110.0),
+        as far as there are any."""
         gear = {}
         if self.tier:
             gear["tier"] = self.tier
         if self.traits:
             gear["traits"] = list(self.traits)
-        catch = self.catch
-        if self.charge is not None or self.trophy is not None or gear or catch:
-            e.append(self.charge)
-        if self.trophy is not None or gear or catch:
-            e.append(self.trophy)
-        if gear or catch:
-            e.append(gear)
-        if catch:
-            e.append(dict(catch))
+        e = [self.type.id, self.count, self.charge, self.trophy, gear,
+             dict(self.catch) if self.catch else None, list(self.bought) if self.bought else None]
+        while len(e) > 2 and e[-1] in (None, {}):
+            e.pop()
         return e
 
     @classmethod
@@ -250,7 +246,20 @@ class Item:
         return cls(catalogue[entry[0]], entry[1], entry[2] if len(entry) > 2 else None,
                    dict(entry[3]) if len(entry) > 3 and entry[3] is not None else None,
                    gear.get("tier", 0), list(gear.get("traits", [])),
-                   dict(entry[5]) if len(entry) > 5 and entry[5] else None)
+                   dict(entry[5]) if len(entry) > 5 and entry[5] else None,
+                   [int(entry[6][0]), int(entry[6][1])] if len(entry) > 6 and entry[6] else None)
+
+    # ---- What was paid (v0.110.0, the Trader) ------------------------------
+    def take_bought(self, count: int) -> list | None:
+        """Of `count` units leaving this item, the bought ones go first: [units, shards] they take
+        with them (and this item keeps the rest), or None if none were bought."""
+        if not self.bought or self.bought[0] <= 0:
+            return None
+        n, paid = self.bought
+        k = min(count, n)
+        cost = round(paid * k / n)
+        self.bought = [n - k, paid - cost] if n > k else None
+        return [k, cost]
 
 
 @dataclass
@@ -310,6 +319,9 @@ class Inventory:
         stack = self._stack_for(item)
         if stack:
             stack.count += item.count
+            if item.bought:                         # (v0.110.0) what was paid joins the stack's
+                n, paid = stack.bought or [0, 0]
+                stack.bought = [n + item.bought[0], paid + item.bought[1]]
             return True
         if self.used + self.cost(item) > self.capacity:
             return False
@@ -322,7 +334,8 @@ class Inventory:
         if count is None or count >= item.count:
             return self.items.pop(index)
         item.count -= count
-        return Item(item.type, count, item.charge, item.trophy, item.tier, list(item.traits), item.catch)
+        return Item(item.type, count, item.charge, item.trophy, item.tier, list(item.traits), item.catch,
+                    item.take_bought(count))
 
     def count_of(self, item_id: str) -> int:
         return sum(i.count for i in self.items if i.type.id == item_id)

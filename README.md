@@ -125,7 +125,10 @@ come). The design: `claude/design-livings.md`. The callings so far: Angler
 (fishing), **Outrider** (escort pay from caravans: caravans pay 10% more),
 **Butcher** (selling creature parts: they sell for 10% more; iron and vine
 aren't creature parts) and **Scholar** (the library's pay for writings: it
-pays 10% more).
+pays 10% more), and **Trader** (v0.110.0: the profit on selling something
+you bought; a bought item remembers what you paid, and only the profit is
+earned, so only the profit pays dues; a Trader's Bargaining counts one rank
+higher).
 
 Given names are built from the sound rules in `data/names.json`: sound
 classes, syllable patterns, and the consonant pairs allowed side by side.

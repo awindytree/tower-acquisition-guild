@@ -56,7 +56,7 @@ def buy(player, item_type: ItemType, price: int, count: int = 1, tier: int = 0) 
         return False, f"You can't afford the {what} ({price} shards)."
     if not player.inventory.can_add(Item(item_type, count)):
         return False, f"You have no room to carry the {what}."
-    player.inventory.add(Item(item_type, count, tier=tier))
+    player.inventory.add(Item(item_type, count, tier=tier, bought=[count, price]))   # (v0.110.0) the Trader
     player.shards -= price
     from game import sound
     sound.play("pay")
@@ -95,8 +95,17 @@ def sell(player, shop: Shop, index: int, stock=None) -> tuple[bool, str]:
         return False, reason
     if player.is_equipped(item):
         return False, f"Take off the {item.type.name} before selling it."
-    player.inventory.remove(index, 1)
-    player.earn(price, source_of(item))
+    sold = player.inventory.remove(index, 1)
+    if sold.bought:                     # (v0.110.0) something you bought: only the profit is earned
+        cost = sold.bought[1]           # (user: dues on the profit only; your own money back isn't earning)
+        profit = price - cost
+        if profit > 0:
+            player.shards += cost
+            player.earn(profit, "trading")
+        else:
+            player.shards += price
+    else:
+        player.earn(price, source_of(item))
     from game import sound
     sound.play("pay")
     if stock is not None and item.catch is None:       # (fish go to the table, not back on sale)

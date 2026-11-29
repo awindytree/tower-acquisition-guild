@@ -74,6 +74,7 @@ def main():
     q = Player.from_dict(p.to_dict(), e.catalogue)
     check(q.living == "fishing" and q.ledger == p.ledger, "a saved Hunter keeps their living and ledger")
     stage2(e)
+    stage3(e)
     print("test_livings: all passed")
 
 
@@ -144,6 +145,63 @@ def stage2(e):
     check(livings.calling(p) == "Outrider", "most shards from escorts: an Outrider")
     more = caravans.pay_for(e, c)
     check(abs(more - base * 1.1) <= 1, f"an Outrider is offered 10% more ({base} -> {more})")
+    fresh(p)
+
+
+def stage3(e):
+    """v0.110.0: the Trader. Items remember what was paid; selling one earns only the profit."""
+    from game import bargaining
+    from game.items import Item
+    p = e.player
+    fresh(p)
+    print("The Trader")
+    check(livings.entry("trading")["name"] == "Trader", "the Trader is in livings.json")
+    rope = e.catalogue["rope"]
+    shop = e.shops["supplier"]
+    p.shards = 1000
+    ok, _ = shops.buy(p, rope, rope.value * 2, 2)
+    held = next(i for i in p.inventory.items if i.type is rope)
+    check(ok and held.bought == [2, rope.value * 2], "a bought item remembers what was paid")
+    from game.items import Item as _I
+    again = _I.from_entry(held.to_entry(), e.catalogue)
+    check(again.bought == held.bought, "and keeps it through a save")
+    earned, ledger = p.earned, livings.shares_of(p).get("trading", 0)
+    idx = p.inventory.items.index(held)
+    before = p.shards
+    price = shops.offer(p, shop, held)
+    shops.sell(p, shop, idx)
+    check(p.shards - before == price, "selling it still pays the price")
+    check(p.earned == earned and livings.shares_of(p).get("trading", 0) == ledger,
+          "sold at a loss: nothing earned, so no dues and no trading")
+    # a cheap buy, sold at a profit
+    gem = max((t for t in e.catalogue.types.values() if t.kind in shop.buys and t.stackable and t.value >= 20),
+              key=lambda t: t.value)
+    ok, _ = shops.buy(p, gem, 1, 1)
+    held = next(i for i in p.inventory.items if i.type is gem and i.bought)
+    price = shops.offer(p, shop, held)
+    earned, before = p.earned, p.shards
+    shops.sell(p, shop, p.inventory.items.index(held))
+    check(p.shards - before == price and p.earned - earned == price - 1,
+          f"bought for 1, sold for {price}: only the profit ({price - 1}) is earned and taxed")
+    check(livings.shares_of(p).get("trading") == price - 1, "the profit counts as trading")
+    print("Found and bought in one stack")
+    p.inventory.add(Item(gem, 2))
+    shops.buy(p, gem, 3, 1)
+    st = next(i for i in p.inventory.items if i.type is gem)
+    check(st.count == 3 and st.bought == [1, 3], "the stack knows one of its three was bought, for 3")
+    earned = p.earned
+    price = shops.offer(p, shop, st)
+    shops.sell(p, shop, p.inventory.items.index(st))
+    check(p.earned - earned == price - 3 and st.bought is None, "the bought one is sold first")
+    earned = p.earned
+    shops.sell(p, shop, p.inventory.items.index(st))
+    check(p.earned - earned == price, "then the found ones earn in full, as before")
+    print("The Trader's perk")
+    r = bargaining.rank(p)
+    p.earn(900, "trading")
+    check(livings.calling(p) == "Trader", "most shards from trading: a Trader")
+    check(bargaining.rank(p) == r + 1, "a Trader's Bargaining counts one rank higher")
+    check("Bargaining counts 1 rank higher" in livings.sheet_line(p), "the sheet names the perk")
     fresh(p)
 
 

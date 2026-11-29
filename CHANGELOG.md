@@ -5,6 +5,14 @@ lives in `game/version.py` and shows in the corner of the side panel.
 
 Versions 0.1 to 0.9 were numbered after the fact, one per milestone.
 
+## 0.110.0: The Trader (2026-11-29)
+Stage 3 of the livings framework (`claude/design-livings.md`).
+- **A bought item remembers what you paid** for it (saved with it). In a stack of found and bought pieces, the stack remembers how many were bought and for how much, and the bought ones are sold first.
+- **Selling something you bought earns only the profit.** Getting your own money back isn't earning (user), so **dues come only from the profit**, and a sale at a loss earns nothing at all. You're still paid the whole price.
+- **The Trader:** the profit counts toward the calling. Perk: **Bargaining counts one rank higher**, buying and selling.
+- **Known gap:** as prices stand, nothing can be bought for less than any shop or caravan will pay for it, even at the top Bargaining rank, so no one can become a Trader yet. How trading should pay is the user's call, for the balance stage.
+- `tests/test_livings.py`: the price remembered and saved, a sale at a loss, a sale at a profit, a mixed stack, and the Trader's perk.
+
 ## 0.109.0: Outrider, Butcher and Scholar (2026-11-29)
 Stage 2 of the livings framework (`claude/design-livings.md`). Three new callings, each earned by more than half of your last 1,000 shards, each with a 10% perk while it's yours (user). Names: the user's; the sheet's wording is a placeholder.
 - **Outrider** (user's name: the work is guarding): **escort pay** when a caravan you guarded gets in. Perk: **caravans offer you 10% more** to guard them.

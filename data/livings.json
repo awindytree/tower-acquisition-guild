@@ -4,5 +4,6 @@
   "fishing": {"name": "Angler", "word": "fishing", "affiliation": "Waters", "perk": {"sells": {"fish": 0.1}}},
   "escorting": {"name": "Outrider", "word": "escorting caravans", "affiliation": null, "perk": {"pays": 0.1}, "_note": "Outrider: the user's name (2026-11-28). Escort pay when a caravan gets in."},
   "butchery": {"name": "Butcher", "word": "selling creature parts", "affiliation": null, "perk": {"sells": {"material": 0.1}}, "not": ["iron_scrap", "black_iron", "vinewood"], "_note": "Butcher: the user's pick. Selling materials (creature parts) to any shop or caravan; not: materials that aren't from a creature, which count as hunting and get no perk."},
-  "scholarship": {"name": "Scholar", "word": "scholarship", "affiliation": "Academy", "perk": {"pays": 0.1}, "_note": "Scholar: the user's pick. The library's pay for writings; Academy is a placeholder affiliation, as the librarian's surname is."}
+  "scholarship": {"name": "Scholar", "word": "scholarship", "affiliation": "Academy", "perk": {"pays": 0.1}, "_note": "Scholar: the user's pick. The library's pay for writings; Academy is a placeholder affiliation, as the librarian's surname is."},
+  "trading": {"name": "Trader", "word": "trading", "affiliation": null, "perk": {"skills": {"bargaining": 1}}, "_note": "Trader: the user's pick. The profit on selling something you bought; only the profit is earned, and taxed (user)."}
 }
