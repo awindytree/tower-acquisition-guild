@@ -25,11 +25,17 @@ def for_landmark(name: str) -> str | None:
 def get(engine, sid: str) -> GameMap:
     sites = engine.__dict__.setdefault("sites", {})
     if sid not in sites:
-        from game import lost_grounds
-        path = (lost_grounds.grounds()[sid[len(lost_grounds.PREFIX):]]["map_path"]
-                if sid.startswith(lost_grounds.PREFIX) else DATA / SITES[sid][0])   # (a Lost Ground, v0.87.0)
+        from game import floors, lost_grounds
+        if floors.is_floor(sid):                   # a floor of a building (v0.105.0)
+            path = floors.path(sid)
+        elif sid.startswith(lost_grounds.PREFIX):  # (a Lost Ground, v0.87.0)
+            path = lost_grounds.grounds()[sid[len(lost_grounds.PREFIX):]]["map_path"]
+        else:
+            path = DATA / SITES[sid][0]
         gm, _ = GameMap.from_file(path)
         gm.place_items(engine.catalogue)
+        if gm.npc_spawns and hasattr(engine, "place_npcs"):
+            engine.place_npcs(gm)                  # (the people who work there: floors have them)
         saved = engine.__dict__.get("site_items", {}).get(sid)
         if saved is not None:                 # (what was left there, from a save)
             from game import saves
@@ -96,7 +102,9 @@ def known(sid: str | None) -> bool:
     """A site id this game can put you back in (a site, or a Lost Ground that still exists)."""
     if not sid:
         return False
-    from game import lost_grounds
+    from game import floors, lost_grounds
+    if floors.is_floor(sid):
+        return True
     if sid.startswith(lost_grounds.PREFIX):
         return sid[len(lost_grounds.PREFIX):] in lost_grounds.grounds()
     return sid in SITES

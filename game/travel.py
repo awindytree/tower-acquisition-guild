@@ -25,6 +25,9 @@ def destinations(engine) -> list[tuple[str, tuple[int, int], bool]]:
     from game import sites, homes
     mine = homes.owned(engine)
     home_door = homes.door_of(gm, mine) if mine else None
+    from game import floors
+    if floors.here(engine):                                # a building's upper floor (v0.105.0)
+        return floors.destinations(engine)
     if sites.here(engine):                                 # Ingenfjel or the stead (v0.74.0)
         if home_door:
             out.append(("your home", home_door, False))
@@ -73,6 +76,8 @@ def destinations(engine) -> list[tuple[str, tuple[int, int], bool]]:
                 out.append((m["name"], (x, y), True))
         for (x, y), gate_id in sorted(gm.gates.items(), key=lambda g: g[1]):
             out.append((f"the {engine.gate_info.get(gate_id, {}).get('name', gate_id)}", (x, y), False))
+        for cell, dest in sorted(gm.stairs.items()):     # stairs up into a building (v0.105.0)
+            out.append((floors.stair_label(gm, cell, dest), cell, False))
         straw = [(x, y) for x in range(gm.width) for y in range(gm.height) if gm.tile_at(x, y).symbol == "z"]
         if straw:                                   # sleep in the straw (v0.100.5)
             out.append(("the boga stables", min(straw), True))

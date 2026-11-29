@@ -24,7 +24,7 @@ MARKED = (255, 214, 90)
 PERSON = (232, 196, 100)
 
 # Map-file symbols drawn as landmarks over the terrain, in their own colour, wherever explored.
-WAY_SYMBOLS = set("<>HG")
+WAY_SYMBOLS = set("<>HG{}")         # (stairs too, v0.105.0)
 LANDMARK_SYMBOLS = set("BVYQ")     # Bytorsskug, villages, the Wayfinder, the boga circuit
 
 

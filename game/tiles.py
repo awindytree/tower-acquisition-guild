@@ -52,7 +52,7 @@ TILE_TYPES: list[TileType] = [
     # Houses: double lines joined to their neighbours (user, v0.100.2; solid blocks from v0.42.0).
     TileType("house", "h", walkable=False, transparent=False,
              glyphs="█", colors=((168, 138, 104),), bg=(30, 24, 19),
-             hide_when_buried=True, joined=True, joins="+WL#"),
+             hide_when_buried=True, joined=True, joins="+WLxt#"),
     # Natural rock: caves and dungeons. Drawn as rough stone.
     TileType("rough stone", "%", walkable=False, transparent=False,
              glyphs="▒", colors=((94, 85, 76), (86, 78, 70)), bg=(34, 30, 27),
@@ -181,6 +181,16 @@ TILE_TYPES: list[TileType] = [
              glyphs=",',", colors=((170, 140, 80), (150, 122, 70)), bg=(34, 27, 16)),
     TileType("straw bed", "z", walkable=False, transparent=True,
              glyphs="■", colors=((206, 172, 96),), bg=(34, 27, 16)),
+    # Floors (v0.105.0, game/floors.py): stairs between a building's storeys, signs naming its rooms,
+    # and doors that stay shut for now. Appended last so earlier tiles keep their indices.
+    TileType("stairs up", "{", walkable=True, transparent=True,
+             glyphs="<", colors=((222, 196, 150),), bg=(46, 38, 30)),
+    TileType("stairs down", "}", walkable=True, transparent=True,
+             glyphs=">", colors=((222, 196, 150),), bg=(46, 38, 30)),
+    TileType("sign", "t", walkable=False, transparent=False,
+             glyphs="■", colors=((196, 164, 112),), bg=(44, 34, 24)),
+    TileType("locked door", "x", walkable=False, transparent=False,
+             glyphs="◘", colors=((140, 92, 66),), bg=(30, 22, 16)),
 ]
 
 SYMBOL_TO_INDEX: dict[str, int] = {t.symbol: i for i, t in enumerate(TILE_TYPES)}

@@ -61,6 +61,12 @@ class MoveAction(Action):
                 engine.log("There's no one at the window just now.")
             return False
         tile = engine.game_map.tile_at(nx, ny)
+        if tile.symbol in "tx":                     # a sign or a locked door (v0.105.0, game/floors.py)
+            from game import floors, sound
+            if floors.read_sign(engine, nx, ny) or floors.try_locked(engine, nx, ny):
+                if tile.symbol == "x":
+                    sound.play("bump", gap=0.4)
+                return False
         if tile.symbol == "L":                      # the plaque: who paid for the Guild's works
             from game import works
             from game.screens import ScrollScreen

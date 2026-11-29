@@ -5,6 +5,15 @@ lives in `game/version.py` and shows in the corner of the side panel.
 
 Versions 0.1 to 0.9 were numbered after the fact, one per milestone.
 
+## 0.105.0: Floors (2026-11-28)
+Stage 1 of the Academy redesign (`claude/design-academy.md`; user: a building with multiple floors). The machinery only: nothing in the city uses it yet, so the game plays as before.
+- **Buildings can have floors.** A building's ground floor stays part of the city map. Each floor above is its own map, `data/maps/<building>_<n>.txt` (the Academy's second: `academy_2.txt`), loaded and saved like Ingenfjel and the stead: persistent, and what you leave there stays. Its id is `academy:2` (`game/floors.py`).
+- **Stairs** (`<` up, map symbol `{`; `>` down, `}`): a map line `;stairs=x,y where` (a floor id, or `city`) marks each. Walking onto one takes you to the stair on the other floor that leads back, and the log says where ("You climb the stairs to the second floor of the Academy."). No time passes. They show on the minimap like the ways on a hunt.
+- **Signs** (`■`, symbol `t`, `;sign=x,y Label|Text`): walk into one to read it. The look command and travel-to call the room by its label, so a room with nothing in it yet can still say what it will be.
+- **Locked doors** (`◘`, symbol `x`, `;locked=x,y Text`): walking into one says why it won't open. A later update can open it.
+- **Upstairs is Bytorsskug:** saving is allowed where the floor's map says `;safe=yes`, the interior soundscape and the city's music play, bleeding and poison pause as they do in the city, and loading a save made upstairs puts you back there. Travel-to lists a floor's stairs, rooms and the people who stay put; in the city it lists stairs up into a building. People on a floor come from its `;npc` lines.
+- **Tests live in the repo now** (`tests/`): `tests/_setup.py` (a stand-in for tcod and a fresh game) and `tests/test_floors.py` (a two-floor test building: the stairs up and down, signs, a locked door, travel-to, look, an item left upstairs, saving and loading on a floor, a new game). Run with `python tests/test_floors.py`. (The earlier suites lived in the assistant's old workspace and are gone.)
+
 ## 0.104.0: Fishing stage 7, the balance pass (2026-11-28)
 The last stage of the fishing plan, kept small (user: the balance runs had been large). Two short tools, one round of tuning, and the bot uses the stables.
 - **What was found.** Time doesn't pass while you fish in the city, and on the Brisering every turn counts toward its Pulse clock (50 a Pulse). A plain angler earned about **0.03 to 0.05 shards a turn** over a session and **2 to 3 a Pulse** on the Brisering. A danger 1 hunt pays about 119 over 1,382 turns (**0.09 a turn**, around 10 a Pulse). Tier 1 fish, most of any catch, sold for about 2.6 shards, and better tackle earned nothing more.

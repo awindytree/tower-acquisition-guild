@@ -154,6 +154,18 @@ def describe(engine: "Engine", x: int, y: int) -> tuple[str, list[tuple[str, tup
                           "F": "Your forge: walk into it to raise a weapon or armour piece, up to +3.",
                           "d": "Your workbench: walk into it to repair a Common artifact"
                                + (", or raise a weapon or armour piece up to +3." if homes.smithing_key(engine) == "workbench" else ".")}[sym_here], TEXT))
+    from game import floors               # stairs, signs and locked doors (v0.105.0)
+    if (x, y) in getattr(gm, "stairs", {}):
+        heading = floors.stair_label(gm, (x, y), gm.stairs[(x, y)])
+        heading = heading[0].upper() + heading[1:]
+        lines.insert(0, ("Walk onto them to take them.", TEXT))
+    sign = floors.sign_at(gm, x, y)
+    if sign:
+        heading = sign[0]
+        lines.insert(0, ("A sign. Walk into it to read it.", TEXT))
+    shut = floors.locked_line(gm, x, y)
+    if shut:
+        lines.insert(0, ("It's locked.", TEXT))
     from game import monuments
     mon = monuments.at(gm, x, y)
     if mon:                               # a statue and its story (v0.68.0)

@@ -393,6 +393,9 @@ def place_key(engine) -> str:
         key = key or "caves"
         dark = f"{key}_dark"
         return dark if gm.light == "dark" and dark in table()["ambience"] else key
+    from game import floors
+    if floors.here(engine):          # upstairs in a building of the city (v0.105.0)
+        return "interior"
     p = engine.player
     hall = getattr(gm, "hall", None)
     if hall and hall[0] <= p.x < hall[0] + 20 and hall[1] <= p.y < hall[1] + 11:
@@ -429,7 +432,9 @@ def update(engine) -> None:
     hum = emitter_volume(engine) if key not in ("title",) else 0.0
     _set_loop("emitter", "loop_wayfinder" if hum > 0.01 else None, "ambience", hum)
     tune = table().get("music", {}).get(key)
-    if key in ("city", "interior", "hall") and engine.game_map is not getattr(engine, "city", None):
+    from game import floors
+    if (key in ("city", "interior", "hall") and engine.game_map is not getattr(engine, "city", None)
+            and not floors.here(engine)):  # (a floor of the Academy is still Bytorsskug: v0.105.0)
         tune = None                  # (Ingenfjel and the stead aren't Bytorsskug: v0.102.0)
     _set_loop("music", tune, "music", 1.0, MUSIC)
 

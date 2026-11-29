@@ -512,7 +512,8 @@ class Engine:
         if self.player.is_dead:
             return
         from game import injuries
-        _, messages = injuries.tick(self.player, self.game_map is self.city)
+        from game import floors
+        _, messages = injuries.tick(self.player, self.game_map is self.city or bool(floors.here(self)))   # (upstairs too)
         for message in messages:
             self.log(message)
         if self.player.is_dead:
@@ -1344,6 +1345,9 @@ class Engine:
     def on_step(self, from_x: int, from_y: int) -> None:
         """Called after the player moves onto a cell: gates, ways on, the trail home."""
         p, gm = self.player, self.game_map
+        from game import floors
+        if floors.on_step(self):            # stairs to another floor of a building (v0.105.0)
+            return
         gate_id = gm.gates.get((p.x, p.y))
         if gate_id is not None:
             from game import sites
@@ -1908,7 +1912,8 @@ class Engine:
             console.print(left + 2, y, f"Injuries: {len(p.injuries)}"[: width - 2], fg=INJURY, bg=PANEL_BG)
             y += 1
             if dots:
-                paused = " (paused)" if self.game_map is self.city else ""
+                from game import floors
+                paused = " (paused)" if self.game_map is self.city or floors.here(self) else ""
                 console.print(left + 2, y, (", ".join(dots).capitalize() + paused)[: width - 2], fg=HP_LOW, bg=PANEL_BG)
                 y += 1
         console.print(x0, y, "├" + "─" * (SIDEBAR_WIDTH - 1), fg=RULE, bg=PANEL_BG)

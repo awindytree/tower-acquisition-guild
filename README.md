@@ -276,6 +276,14 @@ travel-to know it too. Its text is in `data/monuments.json` (the facts are the
 user's lore, the wording a draft), and more monuments can be added there and placed
 with a `;monument=x,y id` line in a map.
 
+**Floors** (v0.105.0): a building can have storeys. Its ground floor is part of the
+city map; each floor above is a map of its own (`data/maps/<building>_<n>.txt`),
+saved like the city. Walk onto stairs (`<` up, `>` down) to take them: no time
+passes. A **sign** (`■`) names a room: walk into it to read it, and travel-to and
+the look command call the room by it. A **locked door** says why it won't open.
+Map lines: `;stairs=x,y academy:2` (or `city`), `;sign=x,y Label|Text`,
+`;locked=x,y Text`. The Academy's floors come next (`claude/design-academy.md`).
+
 Quests, scenes,
 story lines in conversations, counters, story items and **key hunts** (story
 contracts posted on the Guild's contracts board, for a given rank) are all written in

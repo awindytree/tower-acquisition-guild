@@ -12,6 +12,9 @@ Map file format:
     ;fog=on              (fog of war; off by default)
     ;safe=yes            (a safe zone: manual saving allowed)
     ;npc=101,30 supplier (a shopkeeper for the "supplier" shop in data/shops.json)
+    ;stairs=60,8 academy:2   (stairs to another floor, or "city": game/floors.py)
+    ;sign=40,3 Label|Text    (a sign naming a room)
+    ;locked=44,9 Why not     (a door that stays shut)
     ####
     #@.#
     ####
@@ -60,6 +63,9 @@ class GameMap:
         self.monuments: dict[tuple[int, int], str] = {}  # statues and the like: cell -> id (data/monuments.json)
         self.landmarks: dict[tuple[int, int], str] = {}  # named places (the Brisering): cell -> name
         self.windows: dict[tuple[int, int], str] = {}    # service windows: cell -> folk id behind it
+        self.stairs: dict[tuple[int, int], str] = {}     # stairs: cell -> floor id or "city" (v0.105.0)
+        self.signs: dict[tuple[int, int], str] = {}      # signs: cell -> "Label|text" (v0.105.0)
+        self.locked: dict[tuple[int, int], str] = {}     # locked doors: cell -> why (v0.105.0)
         self.tracks: dict[tuple[int, int], int] = {}     # creature tracks: cell -> turn left (Tracking)
         self.smoke: dict[tuple[int, int], int] = {}      # a smoke jar's cloud: cell -> turns left (v0.82.0)
         self.lure = None                                 # a thrown lure: [x, y, turns left] (v0.82.0)
@@ -98,6 +104,9 @@ class GameMap:
         windows: dict[tuple[int, int], str] = {}
         monuments: dict[tuple[int, int], str] = {}
         home_doors: dict[tuple[int, int], str] = {}
+        stairs: dict[tuple[int, int], str] = {}
+        signs: dict[tuple[int, int], str] = {}
+        locked: dict[tuple[int, int], str] = {}
         hall = None
         npcs: list[tuple[int, int, str]] = []
         rows: list[str] = []
@@ -124,6 +133,10 @@ class GameMap:
                 elif key == "home":      # ;home=x,y id: the door of a house that can be a Hunter's home (v0.74.0)
                     pos, hid = value.split()
                     home_doors[tuple(int(n) for n in pos.split(","))] = hid
+                elif key in ("stairs", "sign", "locked"):   # (v0.105.0, game/floors.py)
+                    pos, _, rest = value.partition(" ")
+                    cell = tuple(int(n) for n in pos.split(","))
+                    {"stairs": stairs, "sign": signs, "locked": locked}[key][cell] = rest.strip()
                 elif key == "monument":  # ;monument=x,y id: a statue and its story (data/monuments.json, v0.68.0)
                     pos, mid = value.split()
                     monuments[tuple(int(n) for n in pos.split(","))] = mid
@@ -145,6 +158,7 @@ class GameMap:
         game_map.windows = windows
         game_map.monuments = monuments
         game_map.home_doors = home_doors
+        game_map.stairs, game_map.signs, game_map.locked = stairs, signs, locked
         game_map.hall = hall
         game_map.npc_spawns = npcs
         if "title" in settings:
