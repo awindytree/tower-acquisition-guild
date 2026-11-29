@@ -5,6 +5,13 @@ lives in `game/version.py` and shows in the corner of the side panel.
 
 Versions 0.1 to 0.9 were numbered after the fact, one per milestone.
 
+## 0.103.2: The Brisering's music plays; softer stingers (2026-11-28)
+The user: the Brisering played no music, and the stingers ended suddenly and played louder than the other music: jarring and out of place.
+- **The Brisering's piece plays.** The user's `saves/sound.log` showed SDL refusing to convert it ("Can't add partial sample frames"): it came out 2,540,159 frames long, one short of 115.2 seconds through a rounding slip, and an odd count. Pieces are now an exact, even length, and the loader evens any file's frame count (one frame off the end is never heard), so the user's own music can't trip on it.
+- **Stingers are softer and fade away.** Their loudest second is now RMS 0.07, under the city's music (they were 0.15 to 0.20, twice it, and four times the miasma's). Each ends in a long reverb bloom (4 seconds) that eases out over its last 3 seconds instead of being cut off.
+- **The place's music dips under a stinger** (to 45%, over half a second), holds while it sounds, and comes back over two seconds (`sound.DUCK`).
+- `test_sound` follows it (even lengths, the dip and its return).
+
 ## 0.103.1: The title music stops (2026-11-28)
 The user: the title music never stopped once the game began, and it seemed to drown out footsteps.
 - **A loop on its way out is now turned down by the game itself** over the crossfade and stopped dead at the end (no volume, nothing queued, nothing to loop it), under the channel's own lock. Before, the game relied on tcod's `fadeout` alone, and any error in it was swallowed, so a loop could play on for good.

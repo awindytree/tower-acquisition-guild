@@ -171,6 +171,13 @@ def _fail(exc: Exception) -> None:
     _status = f"Sound stopped ({type(exc).__name__}: {exc}). The game is silent."
 
 
+def _even(x):
+    """An even count of frames. (v0.103.2, user's sound.log: SDL wouldn't convert the Brisering's
+    piece, 2,540,159 frames long: "Can't add partial sample frames". One frame off the end is never
+    heard.)"""
+    return x[:-1] if len(x) % 2 else x
+
+
 def _read_ogg(path: Path):
     """An OGG file as float32 (frames, channels), or None if it can't be read here: no file, or no
     soundfile library (v0.103.0: music is OGG, to keep it small)."""
@@ -192,7 +199,7 @@ def _load(name: str, folder: Path = SOUNDS):
     import numpy as np
     ogg = _read_ogg(folder / f"{name}.ogg")
     if ogg is not None:
-        snd = _device.convert(ogg[0], ogg[1])
+        snd = _device.convert(_even(ogg[0]), ogg[1])
         _cache[name] = snd
         return snd
     with wave.open(str(folder / f"{name}.wav"), "rb") as w:
@@ -202,7 +209,7 @@ def _load(name: str, folder: Path = SOUNDS):
     x = np.frombuffer(raw, dtype=dtype).astype(np.float32)
     x = (x - 128) / 128 if width == 1 else x / float(2 ** (8 * width - 1))
     x = x.reshape(-1, chans)
-    snd = _device.convert(x, rate)
+    snd = _device.convert(_even(x), rate)
     _cache[name] = snd
     return snd
 
@@ -344,7 +351,7 @@ def _apply_volume(slot: str, kind: str) -> None:
     cur = _loops.get(slot)
     if cur and hasattr(cur[1], "volume"):
         try:
-            cur[1].volume = _vol(kind) * cur[2]
+            cur[1].volume = _vol(kind) * cur[2] * (_duck_level() if slot == "music" else 1.0)
         except Exception:
             pass
 
@@ -470,6 +477,32 @@ def sting(kind: str) -> None:
         _mixer.play(snd, volume=v)
     except Exception as exc:
         _fail(exc)
+        return
+    import time
+    rate = getattr(_device, "frequency", None) or 48000
+    _duck[:] = [time.monotonic(), max(1.0, len(snd) / rate - 2.5)]
+
+
+DUCK = 0.45           # (v0.103.2) the place's music dips to this under a stinger, and comes back after
+_duck: list = []      # [when the stinger began, how long the music stays down]
+
+
+def _duck_level() -> float:
+    """How far the music is turned down just now for a stinger: down over half a second, held, then
+    back up over two seconds."""
+    if not _duck:
+        return 1.0
+    import time
+    t = time.monotonic() - _duck[0]
+    hold = _duck[1]
+    if t < 0.5:
+        return 1 - (1 - DUCK) * t / 0.5
+    if t < hold:
+        return DUCK
+    if t < hold + 2.0:
+        return DUCK + (1 - DUCK) * (t - hold) / 2.0
+    _duck.clear()
+    return 1.0
 
 
 def on_screen(screen) -> None:

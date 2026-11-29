@@ -368,7 +368,7 @@ lit or dark), and the Wayfinder hums when you're near it.
     (ruins, mountains) and the mire (marsh).
 - **Stingers** (v0.103.0): short pieces on the big cards, on the Music volume:
   the hunt beginning, a hunt or bounty done, out of the miasma or home, knocked
-  out, fallen, a new rank, a chapter.
+  out, fallen, a new rank, a chapter.  The place's music dips under them.
 - To change the music, put files in `data/music/` and name them under `"music"`
   in `data/sounds.json`, by place (`title`, `city`, `brisering`, `caves`…);
   stingers are under `"stingers"`.

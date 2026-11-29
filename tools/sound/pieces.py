@@ -117,7 +117,7 @@ class Score:
     """A stereo loop buffer to place notes in (whatever runs past the end wraps round)."""
     def __init__(self, length: float, seed: str):
         self.length = length
-        self.n = int(length * RATE)
+        self.n = int(round(length * RATE)) // 2 * 2     # (even, and not one short: v0.103.2)
         self.L, self.R = np.zeros(self.n), np.zeros(self.n)
         self.rng = rng_for(seed)
 
@@ -286,20 +286,32 @@ MUSIC.update({"the_tower": the_tower, "the_brisering": the_brisering, "miasma_wi
 
 # ---- Stingers -------------------------------------------------------------------------------------------
 def _sting(length: float, seed: str):
-    s = Score(length + 6, seed)          # (room for the tails; the reverb doesn't wrap: trimmed below)
-    return s
+    return Score(length + 8, seed)       # (room for the tails; the reverb doesn't wrap: trimmed below)
 
 
-def _end(s: Score, length: float, peak: float = 0.6) -> np.ndarray:
+STING_LEVEL = 0.07       # the loudest second, as RMS: under the city's music (0.10), so a stinger sits
+                         # in the music rather than on top of it (v0.103.2, user: they were jarring)
+
+
+def _end(s: Score, length: float) -> np.ndarray:
+    """A stinger's ending: a long, soft reverb bloom that dies away by itself, never cut off."""
     from make_sounds import reverb
-    L, R = reverb(s.L, 2.5, 0.35, 3500, "sting/L"), reverb(s.R, 2.5, 0.35, 3500, "sting/R")
+    L = reverb(s.L, 4.0, 0.45, 3200, "sting/L")
+    R = reverb(s.R, 4.0, 0.45, 3200, "sting/R")
     n = min(len(L), len(R))
     out = np.stack([L[:n], R[:n]], axis=1)
-    idx = np.nonzero(np.abs(out).max(axis=1) > 0.002 * np.abs(out).max())[0]
+    env = np.abs(out).max(axis=1)
+    idx = np.nonzero(env > 0.0005 * env.max())[0]
     out = out[: idx[-1] + 1]
-    f = int(0.3 * RATE)
-    out[-f:] *= np.linspace(1, 0, f)[:, None]
-    return np.tanh(out / 0.9) * 0.9 * (peak / (np.abs(out).max() + 1e-9))
+    tail = min(len(out) // 2, int(3.0 * RATE))           # the last 3 seconds ease out on a curve
+    out[-tail:] *= (np.cos(np.linspace(0, np.pi / 2, tail)) ** 2)[:, None]
+    out = np.tanh(out / 0.9) * 0.9
+    win = RATE
+    loudest = max(np.sqrt((out[i:i + win] ** 2).mean()) for i in range(0, max(1, len(out) - win), win // 4))
+    out *= STING_LEVEL / (loudest + 1e-9)
+    if len(out) % 2:
+        out = out[:-1]                       # (an even count of frames: SDL can't take a part frame)
+    return out
 
 
 def st_begin() -> np.ndarray:
