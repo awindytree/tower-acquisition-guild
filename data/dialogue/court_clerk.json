@@ -1,0 +1,98 @@
+{
+ "start": [
+  {
+   "if": [
+    "!flag:hunter:met_court_clerk"
+   ],
+   "node": "first"
+  },
+  {
+   "node": "hello"
+  }
+ ],
+ "nodes": {
+  "first": {
+   "text": "The clerk of the court. If you've business before the Council, it starts with me. If you've only come to watch, the gallery's open.",
+   "do": [
+    "set:hunter:met_court_clerk"
+   ],
+   "choices": [
+    {
+     "text": "How are trials held?",
+     "goto": "trials"
+    },
+    {
+     "text": "Which trials come before the Council?",
+     "goto": "council"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "hello": {
+   "text": [
+    "Business today, {given}?",
+    "Back, {given}? Nothing on your name, I hope."
+   ],
+   "choices": [
+    {
+     "text": "How are trials held?",
+     "goto": "trials"
+    },
+    {
+     "text": "Which trials come before the Council?",
+     "goto": "council"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "menu": {
+   "text": "What else?",
+   "choices": [
+    {
+     "text": "How are trials held?",
+     "goto": "trials"
+    },
+    {
+     "text": "Which trials come before the Council?",
+     "goto": "council"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "trials": {
+   "text": "Most never get this far. An Enforcement Judge tries a case where it happens, there and then, and whoever saw it sits as the jury. A citizen tribunal.",
+   "choices": [
+    {
+     "text": "Something else.",
+     "goto": "menu"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "council": {
+   "text": "The more important ones, and the ones everyone is watching. Those go to the Council for Higher Litigation and Precedent. Some need only one of its Judges. Others need the full bench, all twelve.",
+   "choices": [
+    {
+     "text": "Something else.",
+     "goto": "menu"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  }
+ }
+}

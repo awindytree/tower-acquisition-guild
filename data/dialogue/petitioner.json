@@ -1,0 +1,14 @@
+{
+ "start": "bark",
+ "nodes": {
+  "bark": {
+   "text": "Hours I've waited. If the Council would only hear me...",
+   "choices": [
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  }
+ }
+}

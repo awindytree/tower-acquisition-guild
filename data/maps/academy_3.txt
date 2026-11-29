@@ -11,13 +11,16 @@
 ;sign=52,12 The stores|The laboratories' stores (placeholder).
 ;stairs=39,15 academy:2
 ;stairs=40,15 academy:4
+;npc=10,4 academy_researcher
+;npc=36,4 academy_researcher2
+;npc=26,17 academy_assistant
 ############################################################
 #wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
 #wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwoooooooooowwooooooooooooww#wwooooooooooww#wwooooooooooww#
 #wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
 #wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
-#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
-#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwoooooooooowwooooooooooooww#wwooooooooooww#wwooooooooooww#
 #wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
 #wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
 #######################t+##########t+#############tx########
@@ -25,10 +28,10 @@
 #####################......................................#
 #########################t+######..............#####t+######
 #####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wbbbbbbbbbw#
+#####################wwoooooooow#......}{......#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wbbbbbbbbbw#
 #####################wwwwwwwwwww#..............#wwwwwwwwwww#
-#####################wwwwwwwwwww#......}{......#wwwwwwwwwww#
-#####################wwwwwwwwwww#..............#wwwwwwwwwww#
-#####################wwwwwwwwwww#..............#wwwwwwwwwww#
-#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#..............#wbbbbbbbbbw#
 #####################wwwwwwwwwww#..............#wwwwwwwwwww#
 ############################################################

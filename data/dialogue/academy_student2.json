@@ -1,0 +1,14 @@
+{
+ "start": "bark",
+ "nodes": {
+  "bark": {
+   "text": "Is it true you lot bring back the artifacts we study?",
+   "choices": [
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "start": "bark",
+ "nodes": {
+  "bark": {
+   "text": "I'm studying artifice. Studying, mind. Not practising.",
+   "choices": [
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  }
+ }
+}

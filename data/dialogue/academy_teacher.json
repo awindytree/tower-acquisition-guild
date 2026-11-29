@@ -1,0 +1,14 @@
+{
+ "start": "bark",
+ "nodes": {
+  "bark": {
+   "text": "Class starts shortly. Unless you're enrolling, Hunter, find a seat at the back.",
+   "choices": [
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  }
+ }
+}

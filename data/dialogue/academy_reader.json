@@ -1,0 +1,14 @@
+{
+ "start": "bark",
+ "nodes": {
+  "bark": {
+   "text": "Shh. I've three pages to copy before the light goes.",
+   "choices": [
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  }
+ }
+}

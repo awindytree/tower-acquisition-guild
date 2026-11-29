@@ -12,24 +12,27 @@
 ;stairs=39,15 academy:3
 ;sign=8,0 The north windows|North, over the rooftops and the wall: Myligast, rising until it's lost from sight.
 ;sign=18,0 The north windows|North, over the rooftops and the wall: Myligast, rising until it's lost from sight.
+;npc=26,15 records_clerk
+;npc=53,14 court_clerk
+;npc=30,10 petitioner
 ########t#########t#########################################
 #wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwllllllllllllwwwwwwwww#wwwwwwlwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwppppppppppww#
 #wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwvvvvvvvvvvwwvvvvvvvvvvvvww#wwvvvvvvvvvvww#wwwwwwwwwwwwww#
 #wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
-#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
-#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
-#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
-#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwvvvvvvvvvvwwvvvvvvvvvvvvww#wwvvvvvvvvvvww#wwwwwwwwwwwwww#
 #wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
 #######################t+##########t+#############tx########
 #####################......................................#
 #####################......................................#
 #########################t+######..............#####t+######
 #####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wbbbbwbbbbw#..............#wwwwwwwwwww#
+#####################wwwwwwwwwww#......}.......#wwwwpppwwww#
+#####################wwwpppppwww#..............#wwwwwwwwwww#
 #####################wwwwwwwwwww#..............#wwwwwwwwwww#
-#####################wwwwwwwwwww#......}.......#wwwwwwwwwww#
-#####################wwwwwwwwwww#..............#wwwwwwwwwww#
-#####################wwwwwwwwwww#..............#wwwwwwwwwww#
-#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wbbbbbbbbbw#..............#wwwwwwwwwww#
 #####################wwwwwwwwwww#..............#wwwwwwwwwww#
 ############################################################

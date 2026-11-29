@@ -1,0 +1,123 @@
+{
+ "start": [
+  {
+   "if": [
+    "!flag:hunter:met_steward"
+   ],
+   "node": "first"
+  },
+  {
+   "node": "hello"
+  }
+ ],
+ "nodes": {
+  "first": {
+   "text": "Welcome to the Academy. The library and the reading room are on this floor. Classrooms and the lecture hall are on the second, the laboratories on the third, and the courts and the Kritarchy's offices on the fourth. The stairs are just there.",
+   "do": [
+    "set:hunter:met_steward"
+   ],
+   "choices": [
+    {
+     "text": "What is the Academy?",
+     "goto": "what"
+    },
+    {
+     "text": "Where do I find...?",
+     "goto": "where"
+    },
+    {
+     "text": "Can I study here?",
+     "goto": "study"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "hello": {
+   "text": [
+    "Back again, {given}? The stairs are where they were.",
+    "Good day, {given}. Looking for someone?"
+   ],
+   "choices": [
+    {
+     "text": "What is the Academy?",
+     "goto": "what"
+    },
+    {
+     "text": "Where do I find...?",
+     "goto": "where"
+    },
+    {
+     "text": "Can I study here?",
+     "goto": "study"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "menu": {
+   "text": "What else?",
+   "choices": [
+    {
+     "text": "What is the Academy?",
+     "goto": "what"
+    },
+    {
+     "text": "Where do I find...?",
+     "goto": "where"
+    },
+    {
+     "text": "Can I study here?",
+     "goto": "study"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "what": {
+   "text": "The premier learning institution on the Overland, and the seat of Bytorsskug's knowledge, magical and otherwise. The city's government sits here too: the People's Tower Kritarchy, on the fourth floor.",
+   "choices": [
+    {
+     "text": "Something else.",
+     "goto": "menu"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "where": {
+   "text": "The librarian is in the library, by its door. The lecturer in artifice teaches in the lecture hall on the second floor. The Kritarchy's records are kept on the fourth, and the clerk of the court is up there too.",
+   "choices": [
+    {
+     "text": "Something else.",
+     "goto": "menu"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "study": {
+   "text": "Artifice? Anyone may study it here. Practising it is the Artificers' Guild's business. Ask the lecturer upstairs.",
+   "choices": [
+    {
+     "text": "Something else.",
+     "goto": "menu"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  }
+ }
+}

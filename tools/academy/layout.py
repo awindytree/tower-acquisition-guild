@@ -18,6 +18,9 @@ open ground outside the wall. Every floor has the same outline, so the stairs li
 Coordinates here are the building's own (0-59, 0-20). The city places the outline with its top-left at
 (ORIGIN); the floors above use these coordinates as they are.
 Every name and line below is the assistant's placeholder, for the user to rewrite.
+
+Furniture (v0.107.0): p desk, v bench, o laboratory bench, l a Judge's seat, b shelves. People: ("npc",
+x, y, folk id) lines (data/townsfolk.json); the ground floor's go into the city map with the librarian.
 """
 W, H = 60, 21
 FRONT_X0 = 20          # the front (the part on the plaza) runs x 20-59, y 9-20
@@ -119,10 +122,14 @@ def ground():
         lines.append(("sign", door_x - 1, BACK_Y1, f"{label}|{text}"))
     for x in (35, 39, 40, 44):                            # the doors onto the plaza
         g[H - 1][x] = "+"
+    for y in (4, 6):                                      # the reading room's desks
+        for x in range(46, W - 3, 3):
+            g[y][x] = "p"
     sx, sy = STAIRS
     g[sy][sx] = "{"
     lines.append(("stairs", sx, sy, "academy:2"))
     lines.append(("npc", 37, 8, "librarian"))             # in the library, by its door
+    lines += [("npc", x, y, who) for x, y, who in PEOPLE[1]]
     return g, lines
 
 
@@ -155,6 +162,9 @@ def floor(n):
     """Floor n (2-TOP): its title, map rows and lines."""
     title, names, locked = FLOORS[n]
     g, lines = upper(names, locked=locked)
+    for x, y, ch in FURNITURE[n]:
+        g[y][x] = ch
+    lines += [("npc", x, y, who) for x, y, who in PEOPLE[n]]
     sx, sy = STAIRS
     g[sy][sx] = "}"
     lines.append(("stairs", sx, sy, "city" if n == 2 else f"academy:{n - 1}"))
@@ -167,3 +177,41 @@ def floor(n):
             lines.append(("sign", wx, 0, "The north windows|North, over the rooftops and the wall: "
                                          "Myligast, rising until it's lost from sight."))
     return title, g, lines
+
+
+# ---- Furniture and people (v0.107.0) ---------------------------------------------------------------
+def _row(y, x0, x1, ch, skip=()):
+    return [(x, y, ch) for x in range(x0, x1 + 1) if x not in skip]
+
+
+def _grid(xs, ys, ch):
+    return [(x, y, ch) for y in ys for x in xs]
+
+
+FURNITURE = {
+    2: (_row(2, 12, 16, "p")                                      # the lecturer's desk
+        + _row(4, 3, 26, "v", skip=(13, 14)) + _row(6, 3, 26, "v", skip=(13, 14))   # benches, an aisle
+        + _grid(range(32, 43, 3), (3, 6), "p")                    # classrooms: desks
+        + _grid(range(47, 58, 3), (3, 6), "p")
+        + _grid(range(23, 31, 3), (15, 17), "p")
+        + _row(15, 50, 52, "p") + _row(15, 54, 56, "p")),         # the common room: two tables
+    3: (_row(3, 3, 26, "o", skip=(13, 14)) + _row(6, 3, 26, "o", skip=(13, 14))   # the artifice laboratory
+        + _row(3, 32, 41, "o") + _row(6, 32, 41, "o")
+        + _row(3, 47, 56, "o") + _row(6, 47, 56, "o")
+        + _row(15, 23, 30, "o")
+        + _row(14, 49, 57, "b") + _row(16, 49, 57, "b") + _row(18, 49, 57, "b")),  # the stores' shelves
+    4: (_row(2, 8, 19, "l")                                       # the full bench: twelve seats
+        + _row(5, 3, 26, "v", skip=(13, 14)) + _row(7, 3, 26, "v", skip=(13, 14))  # the public gallery
+        + [(36, 2, "l")] + _row(5, 32, 41, "v") + _row(7, 32, 41, "v")             # a courtroom: one seat
+        + _row(3, 47, 56, "p")                                    # the Judges' chambers
+        + _row(14, 22, 30, "b", skip=(26,)) + _row(18, 22, 30, "b") + _row(16, 24, 28, "p")   # the records
+        + _row(15, 52, 54, "p")),                                 # the clerk of the court's desk
+}
+
+PEOPLE = {   # (x, y, folk id); 1 is the ground floor (the librarian is placed in ground())
+    1: [(42, 14, "academy_steward"), (52, 5, "academy_reader"), (18, 3, "academy_browser")],
+    2: [(14, 1, "academy_lecturer"), (8, 5, "academy_student"), (20, 7, "academy_student2"),
+        (36, 2, "academy_teacher"), (53, 17, "academy_teacher2")],
+    3: [(10, 4, "academy_researcher"), (36, 4, "academy_researcher2"), (26, 17, "academy_assistant")],
+    4: [(26, 15, "records_clerk"), (53, 14, "court_clerk"), (30, 10, "petitioner")],
+}

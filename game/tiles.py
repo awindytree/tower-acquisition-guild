@@ -191,6 +191,15 @@ TILE_TYPES: list[TileType] = [
              glyphs="■", colors=((196, 164, 112),), bg=(44, 34, 24)),
     TileType("locked door", "x", walkable=False, transparent=False,
              glyphs="◘", colors=((140, 92, 66),), bg=(30, 22, 16)),
+    # The Academy's furniture (v0.107.0): you can see over it, not walk through it.
+    TileType("desk", "p", walkable=False, transparent=True,
+             glyphs="┬", colors=((150, 112, 74),), bg=(24, 17, 11)),
+    TileType("bench", "v", walkable=False, transparent=True,
+             glyphs="─", colors=((140, 104, 68),), bg=(24, 17, 11)),
+    TileType("laboratory bench", "o", walkable=False, transparent=True,
+             glyphs="╦", colors=((150, 150, 160),), bg=(26, 24, 26)),
+    TileType("Judge's seat", "l", walkable=False, transparent=True,
+             glyphs="╤", colors=((196, 160, 96),), bg=(36, 26, 16)),
 ]
 
 SYMBOL_TO_INDEX: dict[str, int] = {t.symbol: i for i, t in enumerate(TILE_TYPES)}

@@ -1,0 +1,149 @@
+{
+ "start": [
+  {
+   "if": [
+    "!flag:hunter:met_lecturer"
+   ],
+   "node": "first"
+  },
+  {
+   "node": "hello"
+  }
+ ],
+ "nodes": {
+  "first": {
+   "text": "A Hunter at a lecture! Sit anywhere. Remember the first rule of this hall: study is open to everyone, practice is not. You may learn all I teach and still not practise it lawfully until the Artificers' Guild has registered you.",
+   "do": [
+    "set:hunter:met_lecturer"
+   ],
+   "choices": [
+    {
+     "text": "Where does study end and practice begin?",
+     "goto": "diff"
+    },
+    {
+     "text": "Why is unregistered practice a crime?",
+     "goto": "why"
+    },
+    {
+     "text": "What is the Artificers' Guild?",
+     "goto": "ag"
+    },
+    {
+     "text": "Could a Hunter become an artificer?",
+     "goto": "hunter"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "hello": {
+   "text": [
+    "Back for more, {given}?",
+    "Sit, {given}. We were just getting to Jodebris.",
+    "Ah, {given}. A question?"
+   ],
+   "choices": [
+    {
+     "text": "Where does study end and practice begin?",
+     "goto": "diff"
+    },
+    {
+     "text": "Why is unregistered practice a crime?",
+     "goto": "why"
+    },
+    {
+     "text": "What is the Artificers' Guild?",
+     "goto": "ag"
+    },
+    {
+     "text": "Could a Hunter become an artificer?",
+     "goto": "hunter"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "menu": {
+   "text": "What else?",
+   "choices": [
+    {
+     "text": "Where does study end and practice begin?",
+     "goto": "diff"
+    },
+    {
+     "text": "Why is unregistered practice a crime?",
+     "goto": "why"
+    },
+    {
+     "text": "What is the Artificers' Guild?",
+     "goto": "ag"
+    },
+    {
+     "text": "Could a Hunter become an artificer?",
+     "goto": "hunter"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "diff": {
+   "text": "A Hunter fixing their own torch out in the field: that's no matter for the law. An artificer taking light artifacts apart to learn how they work, then building their own to sell: that is practice, and it needs registration.",
+   "choices": [
+    {
+     "text": "Something else.",
+     "goto": "menu"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "why": {
+   "text": "Because some artifacts are dangerous, and in unschooled hands they can do serious harm. The Kritarchy holds that there's no crime without a victim, but precedent counts the people such work could harm. Their victims are potential, but they count.",
+   "choices": [
+    {
+     "text": "Something else.",
+     "goto": "menu"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "ag": {
+   "text": "Not a guild like yours. It's a registrar and a certification board. Its members rank as Apprentice, Journeyman and Master, and whatever workshop an artificer works in, they sit their exams at the AG. Those who work for the Guild itself, certifying agents and the like, carry the surname Artificers.",
+   "choices": [
+    {
+     "text": "Something else.",
+     "goto": "menu"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "hunter": {
+   "text": "Of course. Register with the AG and stay on your Guild's books both. You could even open a workshop someday.",
+   "choices": [
+    {
+     "text": "Something else.",
+     "goto": "menu"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  }
+ }
+}

@@ -5,6 +5,19 @@ lives in `game/version.py` and shows in the corner of the side panel.
 
 Versions 0.1 to 0.9 were numbered after the fact, one per milestone.
 
+## 0.107.0: The Academy's people (2026-11-28)
+Stage 3 of the Academy redesign (`claude/design-academy.md`). Every name and line is a placeholder: the lines only restate the lore (`claude/lore-notes.md`).
+- **Four real roles, each with a few things to ask about:**
+  - **Ilom Steward Academy**, in the Great Hall by the stairs: what is on each floor, what the Academy is, where to find people.
+  - **Finde Lecturer Academy**, at her desk in the second floor's lecture hall: study is open to all, practice needs AG registration (the torch fixed in the field against the artificer building lights to sell), why (dangerous artifacts, precedent, potential victims), what the AG is, and a Hunter becoming an artificer.
+  - **Tlefa Recorder**, among the fourth floor's records: the Kritarchy's three tiers, consent and "no victim, no crime", and potential victims by precedent.
+  - **Pomur Clerk**, the clerk of the court, in his office on the fourth floor: Enforcement Judges trying cases on the spot with witnesses as the jury, and the CHLP's trials (one Judge or the full bench).
+  - The two Kritarchy clerks have no surname yet (open: what a Kritarchy officer's affiliation is).
+- **Placeholder people, one line each:** a scribe in the reading room and a student among the stacks; two students in the lecture hall, a teacher in a classroom and another in the common room; two researchers and an assistant in the laboratories; a petitioner in the fourth floor's corridor. Some wander a little.
+- **Furniture** (solid, but you can see over it): desks (`┬`) in the reading room, classrooms and offices; benches (`─`) in the lecture hall, the courtrooms' galleries and the full bench's gallery; laboratory benches (`╦`); shelves in the stores and the records; the Judges' seats (`╤`), twelve on the full bench and one in the smaller courtroom.
+- `tools/city_plan/build_city.py` now writes every person on the Academy's ground floor from the plans, not only the librarian.
+- Test `tests/test_people.py`: everyone placed in the Academy is in `townsfolk.json`, stands on the floor, can be walked up to, and has a conversation that loads; the four roles are where they should be; the furniture is solid and see-through.
+
 ## 0.106.0: The Academy rebuilt (2026-11-28)
 Stage 2 of the Academy redesign (`claude/design-academy.md`). The user: the tallest building in Bytorsskug, with floors of government offices, classrooms, courtrooms and laboratories; 4 floors; a bigger footprint; mostly open, a few doors locked. Every name and line is a placeholder, and the Academy's people (beyond the librarian) come in stage 3.
 - **A bigger outline, a T on its side** (user's choice: a full 60-wide block would have met the Tower Gate's road). The front stays 40 wide on the plaza's north edge. Behind it, a back hall 60 wide reaches west over what was open ground outside the wall. The wall's bulge now runs round the whole of it, from the map's top edge down to the old wall west of the plaza, and the strip west of the front is a lane.

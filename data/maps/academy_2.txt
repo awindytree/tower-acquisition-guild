@@ -10,13 +10,18 @@
 ;sign=52,12 The teachers' common room|The teachers' common room (placeholder).
 ;stairs=39,15 city
 ;stairs=40,15 academy:3
+;npc=14,1 academy_lecturer
+;npc=8,5 academy_student
+;npc=20,7 academy_student2
+;npc=36,2 academy_teacher
+;npc=53,17 academy_teacher2
 ############################################################
 #wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwpppppwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwpwwpwwpwwpww#wwpwwpwwpwwpww#
+#wwvvvvvvvvvvwwvvvvvvvvvvvvww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
 #wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
-#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
-#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
-#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
-#wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
+#wwvvvvvvvvvvwwvvvvvvvvvvvvww#wwpwwpwwpwwpww#wwpwwpwwpwwpww#
 #wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
 #wwwwwwwwwwwwwwwwwwwwwwwwwwww#wwwwwwwwwwwwww#wwwwwwwwwwwwww#
 #######################t+##########t+#############t+########
@@ -25,9 +30,9 @@
 #########################t+######..............#####t+######
 #####################wwwwwwwwwww#..............#wwwwwwwwwww#
 #####################wwwwwwwwwww#..............#wwwwwwwwwww#
-#####################wwwwwwwwwww#......}{......#wwwwwwwwwww#
+#####################wwpwwpwwpww#......}{......#wwpppwpppww#
 #####################wwwwwwwwwww#..............#wwwwwwwwwww#
-#####################wwwwwwwwwww#..............#wwwwwwwwwww#
+#####################wwpwwpwwpww#..............#wwwwwwwwwww#
 #####################wwwwwwwwwww#..............#wwwwwwwwwww#
 #####################wwwwwwwwwww#..............#wwwwwwwwwww#
 ############################################################

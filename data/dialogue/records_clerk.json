@@ -1,0 +1,123 @@
+{
+ "start": [
+  {
+   "if": [
+    "!flag:hunter:met_recorder"
+   ],
+   "node": "first"
+  },
+  {
+   "node": "hello"
+  }
+ ],
+ "nodes": {
+  "first": {
+   "text": "The Kritarchy's records. Every verdict worth keeping is here, and the precedent each one set. Precedent is the People's watchword, so these shelves are, in a manner of speaking, the law.",
+   "do": [
+    "set:hunter:met_recorder"
+   ],
+   "choices": [
+    {
+     "text": "How does the Kritarchy work?",
+     "goto": "tiers"
+    },
+    {
+     "text": "What does the law rest on?",
+     "goto": "law"
+    },
+    {
+     "text": "Can there be a crime with no one harmed?",
+     "goto": "potential"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "hello": {
+   "text": [
+    "Back to the shelves, {given}?",
+    "Good day, {given}. Looking up a verdict?"
+   ],
+   "choices": [
+    {
+     "text": "How does the Kritarchy work?",
+     "goto": "tiers"
+    },
+    {
+     "text": "What does the law rest on?",
+     "goto": "law"
+    },
+    {
+     "text": "Can there be a crime with no one harmed?",
+     "goto": "potential"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "menu": {
+   "text": "What else?",
+   "choices": [
+    {
+     "text": "How does the Kritarchy work?",
+     "goto": "tiers"
+    },
+    {
+     "text": "What does the law rest on?",
+     "goto": "law"
+    },
+    {
+     "text": "Can there be a crime with no one harmed?",
+     "goto": "potential"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "tiers": {
+   "text": "Three tiers of Judges. At the bottom, the Enforcement Council Judges, who keep the law in the streets. Above them, the Council for Higher Litigation and Precedent: twelve elected Judges who call votes and set precedent. And above all of them, the People, presided over by an elected bench.",
+   "choices": [
+    {
+     "text": "Something else.",
+     "goto": "menu"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "law": {
+   "text": "Consent, and people first. No victim, no crime: a crime needs someone harmed who didn't consent to it. It's the same whether the matter is a fight, a land claim or something you picked up that nobody owns.",
+   "choices": [
+    {
+     "text": "Something else.",
+     "goto": "menu"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  },
+  "potential": {
+   "text": "By precedent, yes, where something is dangerous enough. Then the people it could harm are counted as victims. Practising artifice without registration with the Artificers' Guild is the usual example.",
+   "choices": [
+    {
+     "text": "Something else.",
+     "goto": "menu"
+    },
+    {
+     "text": "(Leave)",
+     "end": true
+    }
+   ]
+  }
+ }
+}

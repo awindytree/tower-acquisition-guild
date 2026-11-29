@@ -561,6 +561,9 @@ door = healing[2]
 healer = max(healing[1], key=lambda c: abs(c[0] - door[0]) + 2 * abs(c[1] - door[1]))
 npc_lines.append(f";npc={healer[0]},{healer[1]} healer")
 npc_lines.append(f";npc={LIBRARIAN[0]},{LIBRARIAN[1]} librarian")
+for kind, x, y, who in academy_lines:                   # the Academy's other people (v0.107.0)
+    if kind == "npc" and who != "librarian":
+        npc_lines.append(f";npc={AX + x},{AY + y} {who}")
 
 # ---- The butcher and the trophymaster (v0.61.0): the next two roomy houses to the plaza ----
 # The butcher's floor stays as it is. The trophymaster's house gets a wooden floor and, on the
