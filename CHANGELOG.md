@@ -5,6 +5,14 @@ lives in `game/version.py` and shows in the corner of the side panel.
 
 Versions 0.1 to 0.9 were numbered after the fact, one per milestone.
 
+## 0.113.0: Copying work and the butcher's orders (2026-11-29)
+The rest of stage 5 of the livings framework (`claude/design-livings.md`): the Scholar and the Butcher can be reached (user's answers, 2026-11-29).
+- **Copying work:** ask the librarian "Is there any copying work?" She has you copy the hardest writing on the shelves your Scholarship can read: a Cycle at a reading-room desk, paid 3 × its difficulty × 2 shards (6 to 36), as scholarship, with a little Scholarship practice. A Scholar is paid 10% more. So a Scholar can live on it: about the same as hunting a Reckon at difficulty 3, more above.
+- **Copies are paid:** a writing the library already has now pays a quarter of its price (it paid nothing before).
+- **The butcher's orders:** Dimam Butcher now posts requests on the plaza notice board, and only for creature parts, paid at 3 × their value (other folk pay 1.5). Any request for creature parts pays as butchery, the Butcher's living.
+- Settings: `copy_rate`, `copy_pay`, `copy_pulses` (`data/writings.json`); `butcher_only`, `butcher_reward` (`data/work.json`). All placeholders.
+- `tests/test_livings.py`: a copy paid at a quarter; copying takes a Cycle and pays as scholarship, and enough of it makes a Scholar; the butcher orders only creature parts and pays as butchery.
+
 ## 0.112.0: Writings, written together, and Clover (2026-11-29)
 Part of stage 5 of the livings framework (`claude/design-livings.md`: more writings for the Scholar). The user and the assistant traded writings (`claude/writings-drafts.md`), then the assistant drafted a batch (`claude/writings-batch1.md`); the user: "These are great. Run 'em."
 - **37 new writings**, 49 in all: the user's own (a scrawled note to Koryn, a workshop ledger, a mysterious reminder, a scholar's findings), and the assistant's, among them a sister's letter about practising artifice unregistered, a Judge's love letter from the Weir and the clothier's daughter's reply, a memorandum to the bench about the road, an old broadsheet on the Wayfinder's arrival, an artificer's musings on Myligast, the Guild's dues and ranks, a verdict, lecture notes on the Chorus, a Bermann's farewell and a letter from Igerste.

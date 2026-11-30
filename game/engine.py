@@ -1270,6 +1270,16 @@ class Engine:
             if self.player.rank > rank0:      # (v0.64.0, user: more fanfare) a card, and the clerk's word later
                 self.screen = ranks.rank_card(self, rank0)
                 self.player.flags.add("rank_congrats")
+        elif kind == "copy_work":                 # (v0.113.0) the Academy's copying work
+            from game import library
+            from game.screens import ConfirmScreen
+            t = library.copy_choice(self)
+            if t is None:
+                self.log(library.copy_work(self))
+            else:
+                self.screen = ConfirmScreen(f"Spend a Cycle copying the {t.writing['title']!r} for the shelves? "
+                                            f"It pays {library.copy_pay(self, t)} shards.",
+                                            on_yes=lambda e: e.log(library.copy_work(e)))
         elif kind == "labour":
             from game import ranks
             from game.screens import ConfirmScreen

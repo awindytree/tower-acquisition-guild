@@ -244,11 +244,15 @@ def make_requests(engine, rng: random.Random, count: int) -> list[Request]:
                 continue
         counts = {m: c for m, c in s.get("material_counts", {}).items()
                   if m in cat.types and ("material", m) not in wanted}
-        if counts and rng.random() < s.get("material_chance", 0):
+        butcher = folk in s.get("butcher_only", ())     # (v0.113.0, user) the butcher's orders: creature parts
+        if butcher:
+            from game import livings
+            counts = {m: c for m, c in counts.items() if livings.creature_part(cat[m])}
+        if counts and (butcher or rng.random() < s.get("material_chance", 0)):
             want = rng.choice(sorted(counts))
             n = rng.randint(*counts[want])
             wanted.add(("material", want))
-            reward = round(cat[want].value * n * s.get("material_reward", 1.5))
+            reward = round(cat[want].value * n * s.get("butcher_reward" if butcher else "material_reward", 1.5))
             out.append(Request(engine.next_work_id, folk, "material", want, reward, expires, n))
             continue
         rarity = rng.choices(list(s["request_rarities"]), weights=list(s["request_rarities"].values()))[0]
@@ -440,7 +444,11 @@ def hand_over(engine, request: Request) -> str:
     from game import talents                      # (Well Liked)
     bonus = round(request.reward * (ranks.privilege(engine.player, "request_bonus", 0)
                                     + talents.total(engine.player, "request_pay") / 100))
-    engine.player.earn(request.reward + bonus, "fishing" if request.kind == "fish" else "hunting")
+    from game import livings                      # (v0.113.0) creature parts are the Butcher's work
+    source = ("fishing" if request.kind == "fish" else
+              "butchery" if request.kind == "material" and livings.creature_part(engine.catalogue[request.want])
+              else "hunting")
+    engine.player.earn(request.reward + bonus, source)
     engine.requests.remove(request)
     if request.kind == "material":
         name = f"{request.count} {name}"

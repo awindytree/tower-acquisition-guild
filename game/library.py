@@ -119,8 +119,9 @@ def hand_in(engine) -> str:
         return "You have no writings to hand in."
     total, copies = 0, []
     for item in found:
-        if item.type.id in engine.library:      # a copy she has: she takes it, but doesn't pay (v0.100.10, user)
+        if item.type.id in engine.library:      # a copy she has (v0.113.0, user: paid, at a reduced rate)
             copies.append(item.type.name)
+            total += round(payment(engine, item.type) * settings(engine).get("copy_rate", 0.25))
         else:
             total += payment(engine, item.type)
             engine.library.append(item.type.id)
@@ -133,9 +134,45 @@ def hand_in(engine) -> str:
         out.append(f"You hand over {n} writing{'s' if n != 1 else ''} for the library, and are paid {total} shards. "
                    "Any Hunter can read them there now.")
     if len(copies) == 1:
-        out.append(f"The library already has a copy of the {copies[0]}: she takes it off your hands, "
-                   "but pays nothing for it.")
+        out.append(f"The library already has a copy of the {copies[0]}: she takes it for a spare, "
+                   "and pays a little for it.")
     elif copies:
-        out.append(f"The library already has copies of {len(copies)} of them: she takes those off your hands, "
-                   "but pays nothing for them.")
+        out.append(f"The library already has copies of {len(copies)} of them: she takes those for spares, "
+                   "and pays a little for them.")
+    if total and not n:
+        out.append(f"({total} shards in all.)")
     return " ".join(out)
+
+
+# ---- Copying work (v0.113.0; user: the Academy pays a Scholar to copy writings) ----------------------
+def copy_choice(engine):
+    """The writing the librarian would have you copy: the hardest on the shelves your Scholarship can
+    read, or None (nothing shelved you can read)."""
+    rank = engine.player.skill(SKILL).rank
+    shelf = [engine.catalogue[w] for w in engine.library if w in engine.catalogue.types]
+    able = [t for t in shelf if t.writing["difficulty"] <= rank]
+    return max(able, key=lambda t: (t.writing["difficulty"], t.id)) if able else None
+
+
+def copy_pay(engine, item_type) -> int:
+    s = settings(engine)
+    from game import livings                   # a Scholar is paid 10% more
+    pay = s["pay_per_difficulty"] * item_type.writing["difficulty"] * s.get("copy_pay", 2)
+    return round(pay * (1 + livings.pays_more(engine.player, "scholarship")))
+
+
+def copy_work(engine) -> str:
+    """A Cycle at a reading-room desk copying a writing for the shelves: paid as scholarship, and it
+    practises Scholarship a little."""
+    t = copy_choice(engine)
+    if t is None:
+        return "There's nothing on the shelves you could copy yet. (Hand in writings you can read.)"
+    for _ in range(settings(engine).get("copy_pulses", 9)):
+        engine.next_day()
+        if engine.passing:
+            return "Your years ran out at the desk."
+    pay = copy_pay(engine, t)
+    engine.player.earn(pay, "scholarship")
+    lines = add_practice(engine.skills[SKILL], engine.player.skill(SKILL), 1)
+    return " ".join([f"You spend a Cycle at a reading-room desk copying the {t.writing['title']!r}, "
+                     f"and the librarian pays you {pay} shards."] + lines)

@@ -205,7 +205,7 @@ def apply(engine, effects) -> str | None:
         elif kind == "contest_collect":     # the contests' angler (v0.100.0)
             from game import contests
             engine.log(contests.collect(engine))
-        elif kind in ("library", "archive", "mentor", "hall", "retire", "sit_rank", "labour", "works",
+        elif kind in ("library", "archive", "mentor", "hall", "retire", "sit_rank", "labour", "copy_work", "works",
                       "trophies", "butcher", "trophy_wall", "homes", "fish_weigh", "fish_book",
                       "contest_weigh", "contest_past"):
             opens = kind

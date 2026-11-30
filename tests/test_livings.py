@@ -75,6 +75,7 @@ def main():
     check(q.living == "fishing" and q.ledger == p.ledger, "a saved Hunter keeps their living and ledger")
     stage2(e)
     stage3(e)
+    stage5(e)
     print("test_livings: all passed")
 
 
@@ -202,6 +203,47 @@ def stage3(e):
     check(livings.calling(p) == "Trader", "most shards from trading: a Trader")
     check(bargaining.rank(p) == r + 1, "a Trader's Bargaining counts one rank higher")
     check("Bargaining counts 1 rank higher" in livings.sheet_line(p), "the sheet names the perk")
+    fresh(p)
+
+
+def stage5(e):
+    """v0.113.0: copies paid, copying work, the butcher's orders."""
+    import random
+    from game import library, work
+    from game.items import Item
+    p = e.player
+    fresh(p)
+    print("The Scholar's work")
+    ws = sorted((t for t in e.catalogue.types.values() if getattr(t, "writing", None)), key=lambda t: t.writing["difficulty"])
+    easy = ws[0]
+    e.library = [easy.id]
+    p.inventory.add(Item(easy))
+    library.hand_in(e)
+    check(livings.shares_of(p).get("scholarship") == round(library.payment(e, easy) * 0.25),
+          "a copy the library has is paid at a quarter")
+    p.skill("scholarship").rank = max(p.skill("scholarship").rank, easy.writing["difficulty"])
+    check(library.copy_choice(e) is easy, "the librarian offers a shelved writing you can read to copy")
+    day, pay = e.day, library.copy_pay(e, easy)
+    before = livings.shares_of(p).get("scholarship", 0)
+    library.copy_work(e)
+    check(e.day - day == 9 and livings.shares_of(p)["scholarship"] - before == pay,
+          f"copying takes a Cycle and pays {pay}, as scholarship")
+    while livings.shares_of(p)["scholarship"] <= 500:
+        library.copy_work(e)
+    check(livings.calling(p) == "Scholar", "a Hunter who copies for long enough becomes a Scholar")
+    fresh(p)
+
+    print("The butcher's orders")
+    e.requests = []
+    reqs = work.make_requests(e, random.Random(3), 30)
+    mine = [r for r in reqs if r.folk_id == "butcher"]
+    check(mine and all(r.kind == "material" and livings.creature_part(e.catalogue[r.want]) for r in mine),
+          "the butcher only ever orders creature parts")
+    r = mine[0]
+    e.requests = [r]
+    p.inventory.add(Item(e.catalogue[r.want], r.count))
+    work.hand_over(e, r)
+    check(livings.shares_of(p).get("butchery") == r.reward, f"filling his order pays {r.reward}, as butchery")
     fresh(p)
 
 
