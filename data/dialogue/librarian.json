@@ -75,6 +75,12 @@
           ]
         },
         {
+          "text": "Is there any copying work?",
+          "do": [
+            "copy_work"
+          ]
+        },
+        {
           "text": "Can you teach me scholarship?",
           "do": [
             "train:scholarship"
@@ -96,6 +102,12 @@
           "text": "May I read in the library?",
           "do": [
             "library"
+          ]
+        },
+        {
+          "text": "Is there any copying work?",
+          "do": [
+            "copy_work"
           ]
         },
         {

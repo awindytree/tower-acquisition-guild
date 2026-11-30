@@ -5,6 +5,9 @@ lives in `game/version.py` and shows in the corner of the side panel.
 
 Versions 0.1 to 0.9 were numbered after the fact, one per milestone.
 
+## 0.113.1: The librarian's copying work, for everyone (2026-11-29)
+- **Fixed:** "Is there any copying work?" was only in the librarian's first-meeting menu, so a Hunter who had already met her never saw it. It's now in her usual greeting and after you hand in writings too.
+
 ## 0.113.0: Copying work and the butcher's orders (2026-11-29)
 The rest of stage 5 of the livings framework (`claude/design-livings.md`): the Scholar and the Butcher can be reached (user's answers, 2026-11-29).
 - **Copying work:** ask the librarian "Is there any copying work?" She has you copy the hardest writing on the shelves your Scholarship can read: a Cycle at a reading-room desk, paid 3 × its difficulty × 2 shards (6 to 36), as scholarship, with a little Scholarship practice. A Scholar is paid 10% more. So a Scholar can live on it: about the same as hunting a Reckon at difficulty 3, more above.
